@@ -1,0 +1,436 @@
+/*
+ * Beziworld Payment Rules: screen specific layout on top of the
+ * Beziworld Admin UI kit (beziworld-admin-ui.css).
+ */
+
+.bwpr-wrap {
+	margin: 0;
+}
+
+.bwpr-wrap > .bw-ui {
+	margin-top: 0;
+}
+
+.bwpr-rules {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.bwpr-rule {
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+	padding: 14px 16px;
+}
+
+.bwpr-rule--off {
+	opacity: 0.6;
+}
+
+.bwpr-rule__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 12px 16px;
+}
+
+.bwpr-rule__text {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.bwpr-rule__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+}
+
+.bwpr-rule__summary {
+	margin-top: 4px;
+	color: var(--bw-muted);
+	font-size: 13.5px;
+}
+
+.bwpr-rule__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bwpr-editor {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--bw-line);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.bwpr-section-title {
+	margin-top: 22px !important;
+	margin-bottom: 8px !important;
+	font-size: 14px;
+	letter-spacing: 0;
+}
+
+.bwpr-editor .bwpr-section-title {
+	margin-top: 8px !important;
+}
+
+.bwpr-group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+}
+
+.bwpr-or {
+	align-self: flex-start;
+	font: 700 11px/1 var(--bw-mono);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--bw-cyan);
+}
+
+.bwpr-condition,
+.bwpr-action {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+}
+
+/* Type picker and its remove button: the button lines up with the control. */
+.bwpr-condition__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--bw-space-3);
+}
+
+.bwpr-condition__top > .bw-field {
+	flex: 1 1 240px;
+	max-width: 360px;
+}
+
+.bwpr-condition__top > .bw-btn {
+	height: var(--bw-control-h);
+	margin-top: calc(var(--bw-label-h) + var(--bw-field-gap));
+}
+
+.bwpr-narrow {
+	max-width: 240px;
+}
+
+.bwpr-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bwpr-list {
+	margin: 0;
+	padding-left: 20px;
+	color: var(--bw-ink);
+}
+
+.bwpr-list li {
+	margin: 4px 0;
+}
+
+.bwpr-trace {
+	color: var(--bw-muted);
+}
+
+.bwpr-preview {
+	margin-top: 8px;
+	padding-top: 6px;
+	border-top: 1px solid var(--bw-line);
+}
+
+.bwpr-chip {
+	cursor: pointer;
+	border: 0;
+	font: inherit;
+}
+
+.bwpr-chip:hover,
+.bwpr-chip:focus-visible {
+	outline: 2px solid var(--bw-cyan);
+	outline-offset: 1px;
+}
+
+.bwpr-textarea {
+	min-height: 72px;
+	resize: vertical;
+	font-family: var(--bw-mono);
+}
+
+.bwpr-tier {
+	align-items: flex-end;
+}
+
+.bwpr-templates {
+	margin: 4px 0 18px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--bw-line);
+}
+
+.bwpr-templates__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px;
+}
+
+.bwpr-template {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface);
+}
+
+.bwpr-template .bw-btn {
+	margin-top: auto;
+	align-self: flex-start;
+}
+
+.bwpr-template__title {
+	margin: 0;
+	font-weight: 600;
+	color: var(--bw-ink);
+}
+
+.bwpr-bar {
+	display: inline-block;
+	min-width: 120px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--bw-cyan) var(--bwpr-bar, 0%), transparent var(--bwpr-bar, 0%));
+	border: 1px solid var(--bw-line);
+	color: var(--bw-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.bwpr-issues {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bwpr-issue {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--bw-line);
+	color: var(--bw-ink);
+}
+
+.bwpr-issue:last-child {
+	border-bottom: 0;
+}
+
+.bw-btn.is-disabled {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+
+/* About the author */
+.bwpr-about__address {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bw-space-1);
+	margin: 0 0 var(--bw-space-4);
+	font-style: normal;
+	line-height: 1.6;
+	color: var(--bw-ink);
+	user-select: text;
+}
+
+.bwpr-about__bank {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	align-items: center;
+	gap: var(--bw-space-3) var(--bw-space-5);
+	margin: 0 0 var(--bw-space-4);
+}
+
+.bwpr-about__bank dt {
+	font-weight: 600;
+	color: var(--bw-muted);
+}
+
+.bwpr-about__bank dd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-2);
+	min-height: var(--bw-control-h-sm);
+	margin: 0;
+	color: var(--bw-ink);
+}
+
+.bwpr-about__bank code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font: 500 14px/1.4 var(--bw-mono);
+	letter-spacing: 0.03em;
+	user-select: all;
+}
+
+@media (max-width: 600px) {
+	.bwpr-about__bank {
+		grid-template-columns: 1fr;
+		gap: var(--bw-space-1);
+	}
+
+	.bwpr-about__bank dd {
+		margin-bottom: var(--bw-space-3);
+	}
+}
+
+/* Chosen values sit below the control, so the control lines up with its neighbours. */
+.bw-field > .bwpr-chips {
+	order: 2;
+}
+
+.bw-field > .bw-field__hint {
+	order: 3;
+}
+
+.bwpr-chips:empty {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	/* On one column a button of a field row sits under its control, without the label offset. */
+	.bw-fields > .bw-btn {
+		margin-top: 0;
+	}
+}
+
+.bwpr-invalid {
+	color: var(--bw-danger);
+}
+
+/* Rule card: switch and name on one line, the actions in one toolbar. */
+.bwpr-rule__head {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	gap: var(--bw-space-2) var(--bw-space-3);
+}
+
+.bwpr-rule__head > .bw-switch {
+	min-height: 24px;
+}
+
+.bwpr-rule__actions {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--bw-space-1);
+}
+
+.bwpr-confirm {
+	display: inline-flex;
+	gap: var(--bw-space-1);
+}
+
+/* Remove buttons stay in the header row of their condition or action. */
+.bwpr-condition__top {
+	flex-wrap: nowrap;
+}
+
+.bwpr-condition__top > .bw-btn {
+	flex: none;
+}
+
+@media (max-width: 782px) {
+	.bwpr-rule__head {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.bwpr-rule__actions {
+		grid-column: 1 / -1;
+		padding-top: var(--bw-space-2);
+		border-top: 1px solid var(--bw-line);
+	}
+
+	.bwpr-condition__top > .bw-field {
+		max-width: none;
+	}
+
+	/* Flatter nesting: a thin rail instead of boxes inside boxes. */
+	.bwpr-rule {
+		padding: var(--bw-space-3);
+	}
+
+	.bwpr-group {
+		padding: 0 0 0 var(--bw-space-3);
+		border: 0;
+		border-left: 2px solid var(--bw-line-strong);
+		border-radius: 0;
+	}
+
+	.bwpr-condition,
+	.bwpr-action {
+		padding: var(--bw-space-3) 0 var(--bw-space-3) var(--bw-space-3);
+		background: transparent;
+		border-left: 2px solid var(--bw-line);
+		border-radius: 0;
+	}
+
+	.bwpr-rule__name {
+		font-size: 14.5px;
+	}
+
+	.bw-table--matrix {
+		table-layout: auto;
+		min-width: 520px;
+	}
+
+	.bw-table--matrix th:first-child,
+	.bw-table--matrix td:first-child {
+		width: 150px;
+		min-width: 150px;
+	}
+}
+
+@media (max-width: 600px) {
+	.bwpr-condition__top > .bw-btn {
+		margin-top: calc(var(--bw-label-h) + var(--bw-field-gap));
+		height: var(--bw-control-h);
+		width: var(--bw-control-h);
+	}
+}
+
+@media (max-width: 782px) {
+	.bwpr-narrow {
+		max-width: none;
+	}
+}
+
+/**
+ * Save bars placed inside a card header sit next to the title on wide
+ * screens, so the separator used for stand-alone save bars is removed.
+ */
+@media (min-width: 783px) {
+	.bw-card__head .bw-savebar {
+		margin-top: 0;
+		padding-top: 0;
+		border-top: 0;
+	}
+}

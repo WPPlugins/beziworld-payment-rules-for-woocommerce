@@ -1,0 +1,118 @@
+/*
+ * Beziworld Payment Rules: classic checkout styles.
+ *
+ * Deliberately minimal and inherited from the theme. Every class starts with
+ * .bwpr- so a theme can restyle it; to drop these styles completely use:
+ * add_filter( 'bwpr_enqueue_frontend_styles', '__return_false' );
+ */
+
+.bwpr-badge {
+	display: inline-block;
+	margin-left: 0.4em;
+	padding: 0.1em 0.55em;
+	border-radius: 999px;
+	font-size: 0.78em;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+	background: rgba(39, 206, 207, 0.15);
+	color: inherit;
+}
+
+.bwpr-fee-hint {
+	font-size: 0.9em;
+	opacity: 0.8;
+	white-space: nowrap;
+}
+
+.bwpr-disabled > label {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.bwpr-disabled-notice {
+	margin: 0.3em 0 0.6em 1.8em;
+	font-size: 0.88em;
+	opacity: 0.85;
+}
+
+.bwpr-unavailable {
+	margin: 1em 0;
+	padding: 0.85em 1em;
+	border: 1px dashed currentColor;
+	border-radius: 6px;
+	opacity: 0.85;
+	font-size: 0.92em;
+}
+
+.bwpr-unavailable__title {
+	margin: 0 0 0.4em;
+	font-weight: 600;
+}
+
+.bwpr-unavailable__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bwpr-unavailable__item {
+	margin: 0.2em 0;
+}
+
+.bwpr-unavailable__name {
+	font-weight: 600;
+}
+
+.bwpr-unavailable__reason::before {
+	content: ": ";
+}
+
+.bwpr-methods {
+	margin: 1em 0;
+}
+
+.bwpr-methods__title {
+	margin: 0 0 0.5em;
+	font-weight: 600;
+}
+
+.bwpr-methods__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bwpr-methods__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4em 0.6em;
+	padding: 0.45em 0;
+	border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.bwpr-methods__item:last-child {
+	border-bottom: 0;
+}
+
+.bwpr-methods__icon img {
+	max-height: 1.6em;
+	width: auto;
+	vertical-align: middle;
+}
+
+.bwpr-methods__name {
+	font-weight: 600;
+}
+
+.bwpr-methods__description,
+.bwpr-methods__reason {
+	flex-basis: 100%;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.bwpr-methods__item--unavailable {
+	opacity: 0.55;
+}

@@ -1,0 +1,2011 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Beziworld - Payment Rules 1.0.1\n"
+"Report-Msgid-Bugs-To: https://beziworld.eu/\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: beziworld-payment-rules\n"
+
+#. Plugin Name of the plugin
+#: beziworld-payment-rules-for-woocommerce.php
+msgid "Beziworld - Payment Rules"
+msgstr "Beziworld - Zahlungsregeln"
+
+#. Plugin URI of the plugin
+#: beziworld-payment-rules-for-woocommerce.php
+msgid "https://beziworld.eu/projekty/payment-rules"
+msgstr "https://beziworld.eu/projekty/payment-rules"
+
+#. Description of the plugin
+#: beziworld-payment-rules-for-woocommerce.php
+msgid "Conditional payment methods for WooCommerce: show, hide, limit, sort and add fees or discounts by shipping, country, cart, products and customer. Classic and block checkout."
+msgstr "Bedingte Zahlungsarten für WooCommerce: Zahlungsarten anzeigen, ausblenden, begrenzen, sortieren und mit Gebühren oder Rabatten versehen, nach Versand, Land, Warenkorb, Produkten und Kunde. Klassische und Block-Kasse."
+
+#. Author of the plugin
+#: beziworld-payment-rules-for-woocommerce.php
+msgid "Beziworld"
+msgstr "Beziworld"
+
+#. Author URI of the plugin
+#: beziworld-payment-rules-for-woocommerce.php
+msgid "https://beziworld.eu/"
+msgstr "https://beziworld.eu/"
+
+#: src/Admin/AdminPage.php:69 assets/admin/app.js:3777 assets/admin/app.js:4053
+msgid "About the author"
+msgstr "Über den Autor"
+
+#: src/Admin/AdminPage.php:96 src/Admin/AdminPage.php:97 src/Admin/AdminPage.php:173 assets/admin/app.js:4085
+msgid "Payment rules"
+msgstr "Zahlungsregeln"
+
+#: src/Admin/AdminPage.php:120 src/Front/Elementor/PaymentMethodsWidget.php:66 assets/admin/app.js:2917 assets/admin/app.js:4049 blocks/payment-methods/editor.js:32
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Admin/AdminPage.php:171 src/Integration/GraphQL.php:191
+msgid "You are not allowed to manage payment rules."
+msgstr "Du darfst die Zahlungsregeln nicht verwalten."
+
+#: src/Admin/AdminPage.php:174 assets/admin/app.js:4110
+msgid "Loading payment rules..."
+msgstr "Zahlungsregeln werden geladen..."
+
+#: src/Admin/AdminPage.php:175
+msgid "Payment rules need JavaScript to be enabled in your browser."
+msgstr "Für die Zahlungsregeln muss JavaScript im Browser aktiviert sein."
+
+#: src/Front/Elementor/PaymentMethodsWidget.php:32 src/Front/Elementor/PaymentMethodsWidget.php:73 src/Front/PaymentMethodsList.php:42 assets/admin/app.js:2110 assets/admin/app.js:2112 blocks/payment-methods/editor.js:36
+msgid "Payment methods"
+msgstr "Zahlungsarten"
+
+#: src/Front/Elementor/PaymentMethodsWidget.php:71 blocks/payment-methods/editor.js:34
+msgid "Heading"
+msgstr "Überschrift"
+
+#: src/Front/Elementor/PaymentMethodsWidget.php:77 blocks/payment-methods/editor.js:40
+msgid "Show unavailable methods"
+msgstr "Nicht verfügbare Zahlungsarten anzeigen"
+
+#: src/Front/Elementor/PaymentMethodsWidget.php:78 blocks/payment-methods/editor.js:45
+msgid "Show descriptions"
+msgstr "Beschreibungen anzeigen"
+
+#: src/Front/Elementor/PaymentMethodsWidget.php:79 blocks/payment-methods/editor.js:50
+msgid "Show icons"
+msgstr "Symbole anzeigen"
+
+#: src/Integration/Blocks.php:120
+msgid "Payment fee the customer was shown: payment method and fee total."
+msgstr "Dem Kunden angezeigte Zahlungsgebühr: Zahlungsart und Gebührensumme."
+
+#: src/Integration/Blocks.php:135
+msgid "Payment methods allowed by the payment rules for this cart."
+msgstr "Zahlungsarten, die die Zahlungsregeln für diesen Warenkorb erlauben."
+
+#: src/Integration/Blocks.php:142
+msgid "Revision of the payment rules configuration."
+msgstr "Revision der Konfiguration der Zahlungsregeln."
+
+#: src/Integration/Blocks.php:148
+msgid "Payment fee in these totals: payment method and fee total."
+msgstr "Zahlungsgebühr in diesen Summen: Zahlungsart und Gebührensumme."
+
+#: src/Integration/GraphQL.php:43
+msgid "Payment methods and fees the payment rules give the current cart."
+msgstr "Zahlungsarten und Gebühren, die die Zahlungsregeln dem aktuellen Warenkorb zuweisen."
+
+#: src/Integration/GraphQL.php:47
+msgid "Payment method ids the customer can use."
+msgstr "IDs der Zahlungsarten, die der Kunde nutzen kann."
+
+#: src/Integration/GraphQL.php:51
+msgid "Payment method ids shown but not selectable."
+msgstr "IDs der Zahlungsarten, die angezeigt, aber nicht auswählbar sind."
+
+#: src/Integration/GraphQL.php:55
+msgid "Payment method to preselect."
+msgstr "Vorauszuwählende Zahlungsart."
+
+#: src/Integration/GraphQL.php:59
+msgid "Total of the payment fees for the chosen method."
+msgstr "Summe der Zahlungsgebühren für die gewählte Zahlungsart."
+
+#: src/Integration/GraphQL.php:63
+msgid "Configuration revision used for the decision."
+msgstr "Für die Entscheidung verwendete Konfigurationsrevision."
+
+#: src/Integration/GraphQL.php:74
+msgid "Payment rules decision for the current session cart."
+msgstr "Entscheidung der Zahlungsregeln für den Warenkorb der aktuellen Sitzung."
+
+#: src/Integration/GraphQL.php:84
+msgid "Rules, matrix and settings as JSON. Requires the manage_woocommerce capability."
+msgstr "Regeln, Matrix und Einstellungen als JSON. Erfordert die Berechtigung manage_woocommerce."
+
+#: src/Integration/GraphQL.php:96
+msgid "Export JSON as produced by bwprConfiguration."
+msgstr "Export-JSON, wie es bwprConfiguration liefert."
+
+#: src/Integration/GraphQL.php:100
+msgid "Revision the change is based on. Stale revisions are rejected."
+msgstr "Revision, auf der die Änderung beruht. Veraltete Revisionen werden abgelehnt."
+
+#: src/Integration/GraphQL.php:165
+msgid "The configuration is not valid JSON."
+msgstr "Die Konfiguration ist kein gültiges JSON."
+
+#: src/Integration/GraphQL.php:170
+msgid "The revision the change is based on is required."
+msgstr "Die Revision, auf der die Änderung beruht, ist erforderlich."
+
+#: src/Integration/Placement.php:310
+msgid "The selected payment method is not available for this order. Please choose another payment method."
+msgstr "Die gewählte Zahlungsart ist für diese Bestellung nicht verfügbar. Bitte wähle eine andere Zahlungsart."
+
+#: src/Integration/Placement.php:317
+msgid "The payment fee for your order has changed. Please review the order total and place the order again."
+msgstr "Die Zahlungsgebühr deiner Bestellung hat sich geändert. Bitte prüfe die Gesamtsumme und sende die Bestellung erneut ab."
+
+#: src/Integration/UnavailableMethods.php:62 templates/payment-methods.php:34 assets/admin/app.js:2997
+msgid "Not available for this order"
+msgstr "Für diese Bestellung nicht verfügbar"
+
+#: src/Plugin.php:93
+msgid "Beziworld - Payment Rules for WooCommerce needs WooCommerce to be installed and active."
+msgstr "Beziworld - Zahlungsregeln für WooCommerce benötigt ein installiertes und aktives WooCommerce."
+
+#: src/Rest/Controller.php:428
+msgid "This file is not a Beziworld Payment Rules export."
+msgstr "Diese Datei ist kein Export von Beziworld Payment Rules."
+
+#: src/Rest/Controller.php:472
+msgid "Two rules have the same id."
+msgstr "Zwei Regeln haben dieselbe ID."
+
+#: src/Rest/Controller.php:495 assets/admin/app.js:961 assets/admin/app.js:4046
+msgid "Quick matrix"
+msgstr "Schnellmatrix"
+
+#. translators: 1: rule name, 2: payment method id.
+#: src/Rest/Diagnostics.php:58
+msgid "Rule \"%1$s\" uses the payment method \"%2$s\", which is not installed."
+msgstr "Die Regel „%1$s“ verwendet die Zahlungsart „%2$s“, die nicht installiert ist."
+
+#. translators: 1: rule name, 2: payment method id.
+#: src/Rest/Diagnostics.php:61
+msgid "Rule \"%1$s\" uses the payment method \"%2$s\", which is disabled in WooCommerce."
+msgstr "Die Regel „%1$s“ verwendet die Zahlungsart „%2$s“, die in WooCommerce deaktiviert ist."
+
+#. translators: 1: rule name, 2: payment method id.
+#: src/Rest/Diagnostics.php:67
+msgid "Rule \"%1$s\" adds a fee for \"%2$s\", which consumers will not be charged because of the surcharge restriction."
+msgstr "Die Regel „%1$s“ fügt eine Gebühr für „%2$s“ hinzu, die Verbrauchern wegen der Aufschlagsbeschränkung nicht berechnet wird."
+
+#. translators: %s: rule name.
+#: src/Rest/Diagnostics.php:73
+msgid "Rule \"%s\" shows only some payment methods and no fallback is set. If none of them is available, the customer cannot pay."
+msgstr "Die Regel „%s“ zeigt nur einige Zahlungsarten an und es ist keine Ersatzzahlungsart festgelegt. Ist keine davon verfügbar, kann der Kunde nicht bezahlen."
+
+#. translators: 1: rule name, 2: shipping rate id.
+#: src/Rest/Diagnostics.php:85
+msgid "Rule \"%1$s\" uses the shipping method \"%2$s\", which no longer exists."
+msgstr "Die Regel „%1$s“ verwendet die Versandart „%2$s“, die nicht mehr existiert."
+
+#. translators: %s: shipping method.
+#: src/Rest/Diagnostics.php:95
+msgid "The quick matrix hides every payment method for \"%s\"."
+msgstr "Die Schnellmatrix blendet für „%s“ alle Zahlungsarten aus."
+
+#. translators: 1: express button name, 2: payment method id.
+#: src/Rest/Diagnostics.php:103
+msgid "The express button \"%1$s\" is mapped to \"%2$s\", which is not installed."
+msgstr "Die Express-Schaltfläche „%1$s“ ist „%2$s“ zugeordnet, die nicht installiert ist."
+
+#. translators: %s: payment plugin name.
+#: src/Rest/Diagnostics.php:109
+msgid "%s may show express buttons in the block checkout under its own names. Map them to their payment method under Settings > Express buttons, so they follow the same rules."
+msgstr "%s kann in der Block-Kasse Express-Schaltflächen unter eigenen Namen anzeigen. Ordne sie unter Einstellungen > Express-Schaltflächen ihrer Zahlungsart zu, damit dieselben Regeln gelten."
+
+#: src/Rest/Schema.php:66
+msgid "Local pickup"
+msgstr "Abholung vor Ort"
+
+#: src/Rest/Schema.php:86
+msgid "Guest (not logged in)"
+msgstr "Gast (nicht angemeldet)"
+
+#: src/Rest/Schema.php:95
+msgid "Variation"
+msgstr "Variante"
+
+#: src/Rest/Schema.php:96
+msgid "Virtual"
+msgstr "Virtuell"
+
+#: src/Rest/Schema.php:97
+msgid "Downloadable"
+msgstr "Herunterladbar"
+
+#: src/Rest/Schema.php:100
+msgid "Ordered beyond stock"
+msgstr "Über den Bestand hinaus bestellt"
+
+#: src/Rest/Schema.php:182
+msgid "Standard rate"
+msgstr "Standardsatz"
+
+#: src/Storage/Rules.php:76
+msgid "The rules were changed in another window. Reload the page and apply your change again."
+msgstr "Die Regeln wurden in einem anderen Fenster geändert. Lade die Seite neu und nimm deine Änderung erneut vor."
+
+#: src/Storage/Sanitizer.php:61 assets/admin/app.js:2425 assets/admin/app.js:2544 assets/admin/app.js:2588
+msgid "Untitled rule"
+msgstr "Regel ohne Namen"
+
+#: src/Storage/Sanitizer.php:73
+msgid "A condition of an unknown type was removed."
+msgstr "Eine Bedingung unbekannten Typs wurde entfernt."
+
+#: src/Storage/Sanitizer.php:95
+msgid "A rule needs at least one action."
+msgstr "Eine Regel braucht mindestens eine Aktion."
+
+#: src/Storage/Sanitizer.php:194
+msgid "An action of an unknown type was removed."
+msgstr "Eine Aktion unbekannten Typs wurde entfernt."
+
+#: src/Storage/Sanitizer.php:205
+msgid "An action without payment methods was removed."
+msgstr "Eine Aktion ohne Zahlungsarten wurde entfernt."
+
+#: src/Storage/Sanitizer.php:227
+msgid "An amount limit needs a minimum or a maximum."
+msgstr "Ein Betragslimit braucht ein Minimum oder ein Maximum."
+
+#: src/Storage/Sanitizer.php:231
+msgid "The minimum of an amount limit is higher than its maximum."
+msgstr "Das Minimum eines Betragslimits ist höher als sein Maximum."
+
+#: src/Storage/Sanitizer.php:239 assets/admin/app.js:1102
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: src/Storage/Sanitizer.php:251
+msgid "A rename action needs a title or a description."
+msgstr "Eine Umbenennung braucht einen Titel oder eine Beschreibung."
+
+#: src/Storage/Sanitizer.php:270
+msgid "A tiered fee needs at least one tier."
+msgstr "Eine gestaffelte Gebühr braucht mindestens eine Stufe."
+
+#: src/Storage/Sanitizer.php:274
+msgid "A fee or discount needs a non-zero amount."
+msgstr "Eine Gebühr oder ein Rabatt braucht einen Betrag ungleich null."
+
+#: src/Storage/Sanitizer.php:279
+msgid "Payment discount"
+msgstr "Zahlungsrabatt"
+
+#: src/Storage/Sanitizer.php:280 assets/admin/app.js:1948
+msgid "Payment fee"
+msgstr "Zahlungsgebühr"
+
+#: assets/admin/app.js:62
+msgid "Something went wrong. Please try again."
+msgstr "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+
+#: assets/admin/app.js:154 assets/admin/app.js:858 assets/admin/app.js:3265
+msgid "Shipping"
+msgstr "Versand"
+
+#: assets/admin/app.js:155 assets/admin/app.js:3275
+msgid "Cart"
+msgstr "Warenkorb"
+
+#: assets/admin/app.js:156 assets/admin/app.js:3286
+msgid "Products"
+msgstr "Produkte"
+
+#: assets/admin/app.js:157 assets/admin/app.js:3346
+msgid "Customer"
+msgstr "Kunde"
+
+#: assets/admin/app.js:158
+msgid "Store"
+msgstr "Shop"
+
+#: assets/admin/app.js:164 assets/admin/app.js:983 assets/admin/app.js:3259
+msgid "Shipping method"
+msgstr "Versandart"
+
+#: assets/admin/app.js:165 assets/admin/app.js:3260
+msgid "Shipping zone"
+msgstr "Versandzone"
+
+#: assets/admin/app.js:166 assets/admin/app.js:3257
+msgid "Billing country"
+msgstr "Rechnungsland"
+
+#: assets/admin/app.js:167 assets/admin/app.js:3258
+msgid "Shipping country"
+msgstr "Lieferland"
+
+#: assets/admin/app.js:168 assets/admin/app.js:3268
+msgid "Order needs shipping"
+msgstr "Bestellung erfordert Versand"
+
+#: assets/admin/app.js:169
+msgid "Cart total"
+msgstr "Warenkorbsumme"
+
+#: assets/admin/app.js:170
+msgid "Number of items"
+msgstr "Anzahl der Artikel"
+
+#: assets/admin/app.js:171
+msgid "Cart weight"
+msgstr "Warenkorbgewicht"
+
+#: assets/admin/app.js:172
+msgid "Coupon"
+msgstr "Gutschein"
+
+#: assets/admin/app.js:173
+msgid "Product"
+msgstr "Produkt"
+
+#: assets/admin/app.js:174
+msgid "Product category"
+msgstr "Produktkategorie"
+
+#: assets/admin/app.js:175
+msgid "Product tag"
+msgstr "Produktschlagwort"
+
+#: assets/admin/app.js:176
+msgid "Shipping class"
+msgstr "Versandklasse"
+
+#: assets/admin/app.js:177
+msgid "Product type"
+msgstr "Produkttyp"
+
+#: assets/admin/app.js:178
+msgid "Stock status"
+msgstr "Lagerstatus"
+
+#: assets/admin/app.js:179
+msgid "Customer is logged in"
+msgstr "Kunde ist angemeldet"
+
+#: assets/admin/app.js:180 assets/admin/app.js:3333 assets/admin/app.js:3335
+msgid "Customer role"
+msgstr "Kundenrolle"
+
+#: assets/admin/app.js:181 assets/admin/app.js:3322
+msgid "Previous orders"
+msgstr "Bisherige Bestellungen"
+
+#: assets/admin/app.js:182
+msgid "Total spent by the customer"
+msgstr "Gesamtausgaben des Kunden"
+
+#: assets/admin/app.js:183
+msgid "Business customer (VAT number)"
+msgstr "Geschäftskunde (USt-IdNr.)"
+
+#: assets/admin/app.js:184
+msgid "Currency"
+msgstr "Währung"
+
+#: assets/admin/app.js:185 assets/admin/app.js:3326
+msgid "Language"
+msgstr "Sprache"
+
+#: assets/admin/app.js:186
+msgid "Day of the week"
+msgstr "Wochentag"
+
+#: assets/admin/app.js:187
+msgid "Time of day"
+msgstr "Tageszeit"
+
+#: assets/admin/app.js:188
+msgid "Date range"
+msgstr "Datumsbereich"
+
+#: assets/admin/app.js:197
+msgctxt "condition in a sentence"
+msgid "shipping method"
+msgstr "die Versandart"
+
+#: assets/admin/app.js:198
+msgctxt "condition in a sentence"
+msgid "shipping zone"
+msgstr "die Versandzone"
+
+#: assets/admin/app.js:199
+msgctxt "condition in a sentence"
+msgid "billing country"
+msgstr "das Rechnungsland"
+
+#: assets/admin/app.js:200
+msgctxt "condition in a sentence"
+msgid "shipping country"
+msgstr "das Lieferland"
+
+#: assets/admin/app.js:201
+msgctxt "condition in a sentence"
+msgid "the order needs shipping"
+msgstr "die Bestellung erfordert Versand"
+
+#: assets/admin/app.js:202
+msgctxt "condition in a sentence"
+msgid "cart total"
+msgstr "die Warenkorbsumme"
+
+#: assets/admin/app.js:203
+msgctxt "condition in a sentence"
+msgid "number of items"
+msgstr "die Anzahl der Artikel"
+
+#: assets/admin/app.js:204
+msgctxt "condition in a sentence"
+msgid "cart weight"
+msgstr "das Warenkorbgewicht"
+
+#: assets/admin/app.js:205
+msgctxt "condition in a sentence"
+msgid "coupon"
+msgstr "der Gutschein"
+
+#: assets/admin/app.js:206
+msgctxt "condition in a sentence"
+msgid "product"
+msgstr "das Produkt"
+
+#: assets/admin/app.js:207
+msgctxt "condition in a sentence"
+msgid "product category"
+msgstr "die Produktkategorie"
+
+#: assets/admin/app.js:208
+msgctxt "condition in a sentence"
+msgid "product tag"
+msgstr "das Produktschlagwort"
+
+#: assets/admin/app.js:209
+msgctxt "condition in a sentence"
+msgid "shipping class"
+msgstr "die Versandklasse"
+
+#: assets/admin/app.js:210
+msgctxt "condition in a sentence"
+msgid "product type"
+msgstr "der Produkttyp"
+
+#: assets/admin/app.js:211
+msgctxt "condition in a sentence"
+msgid "stock status"
+msgstr "der Lagerstatus"
+
+#: assets/admin/app.js:212
+msgctxt "condition in a sentence"
+msgid "the customer is logged in"
+msgstr "der Kunde ist angemeldet"
+
+#: assets/admin/app.js:213
+msgctxt "condition in a sentence"
+msgid "customer role"
+msgstr "die Kundenrolle"
+
+#: assets/admin/app.js:214
+msgctxt "condition in a sentence"
+msgid "previous orders"
+msgstr "die Anzahl bisheriger Bestellungen"
+
+#: assets/admin/app.js:215
+msgctxt "condition in a sentence"
+msgid "total spent by the customer"
+msgstr "die Gesamtausgaben des Kunden"
+
+#: assets/admin/app.js:216
+msgctxt "condition in a sentence"
+msgid "the customer is a business (VAT number)"
+msgstr "der Kunde ist ein Unternehmen (USt-IdNr.)"
+
+#: assets/admin/app.js:217
+msgctxt "condition in a sentence"
+msgid "currency"
+msgstr "die Währung"
+
+#: assets/admin/app.js:218
+msgctxt "condition in a sentence"
+msgid "language"
+msgstr "die Sprache"
+
+#: assets/admin/app.js:219
+msgctxt "condition in a sentence"
+msgid "day of the week"
+msgstr "der Wochentag"
+
+#: assets/admin/app.js:220
+msgctxt "condition in a sentence"
+msgid "time of day"
+msgstr "die Tageszeit"
+
+#: assets/admin/app.js:221
+msgctxt "condition in a sentence"
+msgid "date"
+msgstr "das Datum"
+
+#: assets/admin/app.js:227
+msgid "Hide payment methods"
+msgstr "Zahlungsarten ausblenden"
+
+#: assets/admin/app.js:228
+msgid "Show only these payment methods"
+msgstr "Nur diese Zahlungsarten anzeigen"
+
+#: assets/admin/app.js:229
+msgid "Show as unavailable with a reason"
+msgstr "Als nicht verfügbar mit Grund anzeigen"
+
+#: assets/admin/app.js:230
+msgid "Limit order amount"
+msgstr "Bestellbetrag begrenzen"
+
+#: assets/admin/app.js:231
+msgid "Add a fee or discount"
+msgstr "Gebühr oder Rabatt hinzufügen"
+
+#: assets/admin/app.js:232
+msgid "Highlight with a badge"
+msgstr "Mit einem Hinweis hervorheben"
+
+#: assets/admin/app.js:233
+msgid "Change the order"
+msgstr "Reihenfolge ändern"
+
+#: assets/admin/app.js:234
+msgid "Preselect"
+msgstr "Vorauswählen"
+
+#: assets/admin/app.js:235
+msgid "Change title or description"
+msgstr "Titel oder Beschreibung ändern"
+
+#: assets/admin/app.js:241
+msgid "Payment card"
+msgstr "Zahlungskarte"
+
+#: assets/admin/app.js:242
+msgid "Bank transfer"
+msgstr "Banküberweisung"
+
+#: assets/admin/app.js:243
+msgid "BLIK"
+msgstr "BLIK"
+
+#: assets/admin/app.js:244
+msgid "Cash on delivery"
+msgstr "Nachnahme"
+
+#: assets/admin/app.js:245
+msgid "Deferred payment"
+msgstr "Zahlung auf Rechnung"
+
+#: assets/admin/app.js:246
+msgid "Digital wallet"
+msgstr "Digitale Geldbörse"
+
+#: assets/admin/app.js:247 assets/admin/app.js:1623
+msgid "Other"
+msgstr "Sonstige"
+
+#: assets/admin/app.js:253
+msgid "at least"
+msgstr "mindestens"
+
+#: assets/admin/app.js:254
+msgid "more than"
+msgstr "mehr als"
+
+#: assets/admin/app.js:255
+msgid "at most"
+msgstr "höchstens"
+
+#: assets/admin/app.js:256
+msgid "less than"
+msgstr "weniger als"
+
+#: assets/admin/app.js:257
+msgid "between"
+msgstr "zwischen"
+
+#: assets/admin/app.js:263
+msgid "Monday"
+msgstr "Montag"
+
+#: assets/admin/app.js:264
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#: assets/admin/app.js:265
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#: assets/admin/app.js:266
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#: assets/admin/app.js:267
+msgid "Friday"
+msgstr "Freitag"
+
+#: assets/admin/app.js:268
+msgid "Saturday"
+msgstr "Samstag"
+
+#: assets/admin/app.js:269
+msgid "Sunday"
+msgstr "Sonntag"
+
+#. translators: %s: shipping method name.
+#: assets/admin/app.js:285
+msgid "Any %s"
+msgstr "Beliebige %s"
+
+#: assets/admin/app.js:294
+msgid "nothing selected"
+msgstr "nichts ausgewählt"
+
+#: assets/admin/app.js:381
+msgid "any coupon"
+msgstr "beliebiger Gutschein"
+
+#. translators: 1: condition name, 2: lower value, 3: upper value.
+#: assets/admin/app.js:413
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s zwischen %2$s und %3$s"
+
+#. translators: %s: condition name.
+#: assets/admin/app.js:423
+msgid "not: %s"
+msgstr "nicht: %s"
+
+#. translators: 1: condition name, 2: start, 3: end.
+#: assets/admin/app.js:427
+msgid "%1$s from %2$s to %3$s"
+msgstr "%1$s von %2$s bis %3$s"
+
+#. translators: 1: condition name, 2: list of values.
+#: assets/admin/app.js:435
+msgid "%1$s is not %2$s"
+msgstr "%1$s ist nicht %2$s"
+
+#. translators: 1: condition name, 2: list of values.
+#: assets/admin/app.js:436
+msgid "%1$s is %2$s"
+msgstr "%1$s ist %2$s"
+
+#: assets/admin/app.js:444
+msgid "tiered"
+msgstr "gestaffelt"
+
+#. translators: %s: amount.
+#: assets/admin/app.js:451
+msgid "%s per item"
+msgstr "%s pro Artikel"
+
+#: assets/admin/app.js:463
+msgctxt "action without payment methods"
+msgid "hide"
+msgstr "Ausblenden"
+
+#: assets/admin/app.js:464
+msgctxt "action without payment methods"
+msgid "show only"
+msgstr "nur anzeigen"
+
+#: assets/admin/app.js:465
+msgctxt "action without payment methods"
+msgid "show as unavailable"
+msgstr "als nicht verfügbar anzeigen"
+
+#: assets/admin/app.js:466
+msgctxt "action without payment methods"
+msgid "amount limit"
+msgstr "Betragslimit"
+
+#: assets/admin/app.js:467
+msgctxt "action without payment methods"
+msgid "discount"
+msgstr "Rabatt"
+
+#: assets/admin/app.js:467
+msgctxt "action without payment methods"
+msgid "fee"
+msgstr "Gebühr"
+
+#: assets/admin/app.js:468
+msgctxt "action without payment methods"
+msgid "badge"
+msgstr "Hinweis"
+
+#: assets/admin/app.js:469
+msgctxt "action without payment methods"
+msgid "order"
+msgstr "Reihenfolge"
+
+#: assets/admin/app.js:470
+msgctxt "action without payment methods"
+msgid "preselect"
+msgstr "Vorauswahl"
+
+#: assets/admin/app.js:471
+msgctxt "action without payment methods"
+msgid "text change"
+msgstr "Textänderung"
+
+#. translators: %s: action name.
+#: assets/admin/app.js:474
+msgid "%s (no payment methods selected)"
+msgstr "%s (keine Zahlungsarten ausgewählt)"
+
+#. translators: %s: list of payment methods.
+#: assets/admin/app.js:484
+msgid "hide %s"
+msgstr "%s ausblenden"
+
+#. translators: %s: list of payment methods.
+#: assets/admin/app.js:487
+msgid "show only %s"
+msgstr "nur %s anzeigen"
+
+#. translators: %s: list of payment methods.
+#: assets/admin/app.js:490
+msgid "show %s as unavailable"
+msgstr "%s als nicht verfügbar anzeigen"
+
+#. translators: 1: list of payment methods, 2: minimum amount, 3: maximum amount.
+#: assets/admin/app.js:494
+msgid "allow %1$s from %2$s to %3$s"
+msgstr "%1$s von %2$s bis %3$s erlauben"
+
+#. translators: 1: amount, 2: list of payment methods.
+#: assets/admin/app.js:501
+msgid "discount %1$s for %2$s"
+msgstr "Rabatt %1$s für %2$s"
+
+#. translators: 1: amount, 2: list of payment methods.
+#: assets/admin/app.js:502
+msgid "fee %1$s for %2$s"
+msgstr "Gebühr %1$s für %2$s"
+
+#. translators: 1: badge text, 2: list of payment methods.
+#: assets/admin/app.js:505
+msgid "badge \"%1$s\" on %2$s"
+msgstr "Hinweis „%1$s“ bei %2$s"
+
+#. translators: 1: list of payment methods, 2: position number.
+#: assets/admin/app.js:508
+msgid "move %1$s to position %2$d"
+msgstr "%1$s auf Position %2$d verschieben"
+
+#. translators: %s: list of payment methods.
+#: assets/admin/app.js:511
+msgid "preselect %s"
+msgstr "%s vorauswählen"
+
+#. translators: %s: list of payment methods.
+#: assets/admin/app.js:514
+msgid "change the text of %s"
+msgstr "Text von %s ändern"
+
+#: assets/admin/app.js:528
+msgid "no action"
+msgstr "keine Aktion"
+
+#. translators: %s: actions.
+#: assets/admin/app.js:531
+msgid "Always: %s."
+msgstr "Immer: %s."
+
+#: assets/admin/app.js:540
+msgid "and"
+msgstr "und"
+
+#: assets/admin/app.js:542 assets/admin/app.js:2220
+msgid "or"
+msgstr "oder"
+
+#. translators: 1: conditions, 2: actions.
+#: assets/admin/app.js:545
+msgid "When %1$s: %2$s."
+msgstr "Wenn gilt: %1$s, dann: %2$s."
+
+#: assets/admin/app.js:647
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+#: assets/admin/app.js:647
+msgid "All changes saved"
+msgstr "Alle Änderungen gespeichert"
+
+#: assets/admin/app.js:657
+msgid "Saving..."
+msgstr "Wird gespeichert..."
+
+#: assets/admin/app.js:754 assets/admin/app.js:755
+msgid "Search"
+msgstr "Suchen"
+
+#: assets/admin/app.js:781
+msgid "Nothing to choose from yet."
+msgstr "Noch nichts zur Auswahl."
+
+#: assets/admin/app.js:810
+msgid "Dismiss"
+msgstr "Schließen"
+
+#: assets/admin/app.js:828
+msgid "Discounts"
+msgstr "Rabatte"
+
+#: assets/admin/app.js:836
+msgid "After coupons"
+msgstr "Nach Gutscheinen"
+
+#: assets/admin/app.js:837
+msgid "Before coupons"
+msgstr "Vor Gutscheinen"
+
+#: assets/admin/app.js:843 assets/admin/app.js:1971
+msgid "Tax"
+msgstr "Steuer"
+
+#: assets/admin/app.js:851
+msgid "Including tax"
+msgstr "Inklusive Steuer"
+
+#: assets/admin/app.js:852
+msgid "Excluding tax"
+msgstr "Ohne Steuer"
+
+#: assets/admin/app.js:866
+msgid "Without shipping"
+msgstr "Ohne Versand"
+
+#: assets/admin/app.js:867
+msgid "With shipping"
+msgstr "Mit Versand"
+
+#: assets/admin/app.js:929
+msgid "Quick matrix saved."
+msgstr "Schnellmatrix gespeichert."
+
+#: assets/admin/app.js:946
+msgid "Nothing to configure yet"
+msgstr "Noch nichts zu konfigurieren"
+
+#: assets/admin/app.js:947
+msgid "Enable at least one payment method and one shipping method in WooCommerce to use the quick matrix."
+msgstr "Aktiviere in WooCommerce mindestens eine Zahlungsart und eine Versandart, um die Schnellmatrix zu nutzen."
+
+#: assets/admin/app.js:962
+msgid "Which payment methods go with which shipping method"
+msgstr "Welche Zahlungsarten zu welcher Versandart passen"
+
+#: assets/admin/app.js:966
+msgid "Switch a payment method off to hide it for that shipping method. A row for a method type covers all its instances in every zone. New payment methods stay visible until you switch them off."
+msgstr "Schalte eine Zahlungsart aus, um sie für diese Versandart auszublenden. Eine Zeile für einen Versandart-Typ gilt für alle seine Instanzen in allen Zonen. Neue Zahlungsarten bleiben sichtbar, bis du sie ausschaltest."
+
+#: assets/admin/app.js:969
+msgid "Save matrix"
+msgstr "Matrix speichern"
+
+#: assets/admin/app.js:1001
+msgid "all instances"
+msgstr "alle Instanzen"
+
+#. translators: 1: payment method, 2: shipping method.
+#: assets/admin/app.js:1013
+msgid "Show %1$s with %2$s"
+msgstr "%1$s bei %2$s anzeigen"
+
+#: assets/admin/app.js:1143
+msgid "Cash on delivery only at home"
+msgstr "Nachnahme nur im Inland"
+
+#: assets/admin/app.js:1144
+msgid "Hides cash on delivery when the parcel goes abroad."
+msgstr "Blendet Nachnahme aus, wenn das Paket ins Ausland geht."
+
+#: assets/admin/app.js:1147
+msgid "No cash on delivery abroad"
+msgstr "Keine Nachnahme ins Ausland"
+
+#: assets/admin/app.js:1149
+msgid "Cash on delivery is available for domestic shipping only."
+msgstr "Nachnahme ist nur beim Inlandsversand verfügbar."
+
+#: assets/admin/app.js:1154
+msgid "Cash on delivery up to an amount"
+msgstr "Nachnahme bis zu einem Betrag"
+
+#: assets/admin/app.js:1155
+msgid "Allows cash on delivery for orders up to 1000."
+msgstr "Erlaubt Nachnahme für Bestellungen bis 1000."
+
+#: assets/admin/app.js:1158
+msgid "Cash on delivery up to 1000"
+msgstr "Nachnahme bis 1000"
+
+#: assets/admin/app.js:1160
+msgid "Cash on delivery is available for orders up to 1000."
+msgstr "Nachnahme ist für Bestellungen bis 1000 verfügbar."
+
+#: assets/admin/app.js:1165 assets/admin/app.js:1169 assets/admin/app.js:1171
+msgid "Cash on delivery fee"
+msgstr "Nachnahmegebühr"
+
+#: assets/admin/app.js:1166
+msgid "Adds a fixed fee of 5 for cash on delivery."
+msgstr "Fügt der Nachnahme eine feste Gebühr von 5 hinzu."
+
+#: assets/admin/app.js:1176
+msgid "Discount for bank transfer"
+msgstr "Rabatt für Banküberweisung"
+
+#: assets/admin/app.js:1177
+msgid "Gives 2% off the products when paying by bank transfer."
+msgstr "Gibt 2% Rabatt auf die Produkte bei Zahlung per Banküberweisung."
+
+#: assets/admin/app.js:1180 assets/admin/app.js:1182
+msgid "Bank transfer discount"
+msgstr "Rabatt für Banküberweisung"
+
+#: assets/admin/app.js:1187
+msgid "No cash on delivery for downloads"
+msgstr "Keine Nachnahme für Downloads"
+
+#: assets/admin/app.js:1188
+msgid "Hides cash on delivery when nothing is shipped."
+msgstr "Blendet Nachnahme aus, wenn nichts versendet wird."
+
+#: assets/admin/app.js:1191
+msgid "No cash on delivery without shipping"
+msgstr "Keine Nachnahme ohne Versand"
+
+#: assets/admin/app.js:1198 assets/admin/app.js:1202
+msgid "Local pickup: pay on collection"
+msgstr "Abholung vor Ort: Zahlung bei Abholung"
+
+#: assets/admin/app.js:1199
+msgid "Preselects cash on delivery and marks it as recommended for local pickup."
+msgstr "Wählt bei Abholung vor Ort die Nachnahme vor und markiert sie als empfohlen."
+
+#: assets/admin/app.js:1206
+msgid "Pay on collection"
+msgstr "Zahlung bei Abholung"
+
+#: assets/admin/app.js:1212
+msgid "New customers: no cash on delivery for large orders"
+msgstr "Neukunden: keine Nachnahme bei großen Bestellungen"
+
+#: assets/admin/app.js:1213
+msgid "Hides cash on delivery above 500 for customers without previous orders."
+msgstr "Blendet Nachnahme über 500 für Kunden ohne bisherige Bestellungen aus."
+
+#: assets/admin/app.js:1216
+msgid "New customers: no cash on delivery above 500"
+msgstr "Neukunden: keine Nachnahme über 500"
+
+#: assets/admin/app.js:1223
+msgid "For your first order above 500 please choose an online payment."
+msgstr "Bitte wähle für deine erste Bestellung über 500 eine Online-Zahlung."
+
+#: assets/admin/app.js:1228
+msgid "Business customers: recommend bank transfer"
+msgstr "Geschäftskunden: Banküberweisung empfehlen"
+
+#: assets/admin/app.js:1229
+msgid "Moves bank transfer to the top for buyers with a VAT number."
+msgstr "Setzt die Banküberweisung für Käufer mit USt-IdNr. an den Anfang."
+
+#: assets/admin/app.js:1232
+msgid "Business customers: bank transfer first"
+msgstr "Geschäftskunden: zuerst Banküberweisung"
+
+#: assets/admin/app.js:1236
+msgid "For companies"
+msgstr "Für Unternehmen"
+
+#: assets/admin/app.js:1277 assets/admin/app.js:1380 assets/admin/app.js:1773 assets/admin/app.js:1834
+msgid "Remove"
+msgstr "Entfernen"
+
+#: assets/admin/app.js:1306
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: assets/admin/app.js:1394
+msgid "Search products (at least 2 letters)"
+msgstr "Produkte suchen (mindestens 2 Buchstaben)"
+
+#: assets/admin/app.js:1432 assets/admin/app.js:1551
+msgid "Operator"
+msgstr "Operator"
+
+#: assets/admin/app.js:1457
+msgid "Upper value"
+msgstr "Oberer Wert"
+
+#: assets/admin/app.js:1478
+msgid "From"
+msgstr "Von"
+
+#: assets/admin/app.js:1493
+msgid "To"
+msgstr "Bis"
+
+#: assets/admin/app.js:1494
+msgid "A range past midnight, such as 22:00 to 06:00, is allowed."
+msgstr "Ein Bereich über Mitternacht, etwa 22:00 bis 06:00, ist erlaubt."
+
+#: assets/admin/app.js:1494
+msgid "Leave empty for an open range."
+msgstr "Für einen offenen Bereich leer lassen."
+
+#: assets/admin/app.js:1536
+msgid "Coupon codes, or * for any coupon"
+msgstr "Gutscheincodes oder * für beliebigen Gutschein"
+
+#: assets/admin/app.js:1536
+msgid "Type a value and press Enter"
+msgstr "Wert eingeben und Enter drücken"
+
+#: assets/admin/app.js:1559
+msgid "is one of"
+msgstr "ist einer von"
+
+#: assets/admin/app.js:1560
+msgid "is none of"
+msgstr "ist keiner von"
+
+#: assets/admin/app.js:1567
+msgid "Match"
+msgstr "Abgleich"
+
+#: assets/admin/app.js:1575
+msgid "Any of the values"
+msgstr "Einer der Werte"
+
+#: assets/admin/app.js:1576
+msgid "All of the values"
+msgstr "Alle Werte"
+
+#: assets/admin/app.js:1582
+msgid "Values"
+msgstr "Werte"
+
+#: assets/admin/app.js:1628
+msgid "Condition"
+msgstr "Bedingung"
+
+#: assets/admin/app.js:1654 assets/admin/app.js:1679
+msgid "Value"
+msgstr "Wert"
+
+#. translators: %s: currency code.
+#: assets/admin/app.js:1657
+msgid "Amount (%s)"
+msgstr "Betrag (%s)"
+
+#. translators: %s: weight unit.
+#: assets/admin/app.js:1660 assets/admin/app.js:3282
+msgid "Weight (%s)"
+msgstr "Gewicht (%s)"
+
+#: assets/admin/app.js:1687
+msgid "Yes"
+msgstr "Ja"
+
+#: assets/admin/app.js:1688
+msgid "No"
+msgstr "Nein"
+
+#: assets/admin/app.js:1706
+msgid "Remove condition"
+msgstr "Bedingung entfernen"
+
+#: assets/admin/app.js:1722
+msgid "Tiers"
+msgstr "Stufen"
+
+#: assets/admin/app.js:1726
+msgid "The tier with the highest \"from\" amount that the order reaches applies."
+msgstr "Es gilt die Stufe mit dem höchsten „ab“-Betrag, den die Bestellung erreicht."
+
+#: assets/admin/app.js:1735
+msgid "From amount"
+msgstr "Ab Betrag"
+
+#: assets/admin/app.js:1742
+msgid "Fee"
+msgstr "Gebühr"
+
+#: assets/admin/app.js:1749 assets/admin/app.js:1882 assets/admin/app.js:2782
+msgid "Type"
+msgstr "Typ"
+
+#: assets/admin/app.js:1757 assets/admin/app.js:1890
+msgid "Fixed amount"
+msgstr "Fester Betrag"
+
+#: assets/admin/app.js:1758 assets/admin/app.js:1891
+msgid "Percentage"
+msgstr "Prozentsatz"
+
+#: assets/admin/app.js:1786
+msgid "Add tier"
+msgstr "Stufe hinzufügen"
+
+#: assets/admin/app.js:1812
+msgid "Amounts in other currencies (optional)"
+msgstr "Beträge in anderen Währungen (optional)"
+
+#: assets/admin/app.js:1816
+msgid "Without an amount here, the fee is converted from the store currency with the rate of your currency switcher."
+msgstr "Ohne Betrag hier wird die Gebühr mit dem Kurs deines Währungsumschalters aus der Shopwährung umgerechnet."
+
+#: assets/admin/app.js:1845
+msgid "Choose a currency"
+msgstr "Währung wählen"
+
+#: assets/admin/app.js:1862
+msgid "Add currency"
+msgstr "Währung hinzufügen"
+
+#: assets/admin/app.js:1892
+msgid "Amount per item"
+msgstr "Betrag pro Artikel"
+
+#: assets/admin/app.js:1893
+msgid "Tiers by order amount"
+msgstr "Stufen nach Bestellbetrag"
+
+#: assets/admin/app.js:1903
+msgid "Percent"
+msgstr "Prozent"
+
+#: assets/admin/app.js:1903
+msgid "Amount"
+msgstr "Betrag"
+
+#: assets/admin/app.js:1904
+msgid "Net amount. Use a negative value for a discount."
+msgstr "Nettobetrag. Für einen Rabatt einen negativen Wert verwenden."
+
+#: assets/admin/app.js:1912
+msgid "Minimum"
+msgstr "Minimum"
+
+#: assets/admin/app.js:1919
+msgid "Maximum"
+msgstr "Maximum"
+
+#: assets/admin/app.js:1943
+msgid "Label shown to the customer"
+msgstr "Für den Kunden sichtbare Bezeichnung"
+
+#: assets/admin/app.js:1956
+msgid "Tax class"
+msgstr "Steuerklasse"
+
+#: assets/admin/app.js:1974
+msgid "Taxable"
+msgstr "Steuerpflichtig"
+
+#: assets/admin/app.js:2004
+msgid "(disabled)"
+msgstr "(deaktiviert)"
+
+#: assets/admin/app.js:2019
+msgid "Minimum order amount"
+msgstr "Mindestbestellwert"
+
+#: assets/admin/app.js:2026
+msgid "Maximum order amount"
+msgstr "Höchstbestellwert"
+
+#: assets/admin/app.js:2043
+msgid "Badge text"
+msgstr "Hinweistext"
+
+#: assets/admin/app.js:2052
+msgid "Position"
+msgstr "Position"
+
+#: assets/admin/app.js:2052
+msgid "1 puts the payment methods at the top of the list."
+msgstr "1 setzt die Zahlungsarten an den Anfang der Liste."
+
+#: assets/admin/app.js:2064
+msgid "Title"
+msgstr "Titel"
+
+#: assets/admin/app.js:2071
+msgid "Description"
+msgstr "Beschreibung"
+
+#: assets/admin/app.js:2091
+msgid "Action"
+msgstr "Aktion"
+
+#: assets/admin/app.js:2105
+msgid "Remove action"
+msgstr "Aktion entfernen"
+
+#: assets/admin/app.js:2120
+msgid "Choose at least one payment method. The rules cannot be saved while an action has none."
+msgstr "Wähle mindestens eine Zahlungsart. Die Regeln können nicht gespeichert werden, solange eine Aktion keine hat."
+
+#: assets/admin/app.js:2129
+msgid "Reason shown to the customer (optional)"
+msgstr "Für den Kunden sichtbarer Grund (optional)"
+
+#: assets/admin/app.js:2130
+msgid "Displayed in the classic checkout next to unavailable payment methods."
+msgstr "Wird in der klassischen Kasse neben nicht verfügbaren Zahlungsarten angezeigt."
+
+#: assets/admin/app.js:2169
+msgid "Rule name"
+msgstr "Name der Regel"
+
+#: assets/admin/app.js:2174
+msgid "For example: no cash on delivery abroad"
+msgstr "Zum Beispiel: keine Nachnahme ins Ausland"
+
+#: assets/admin/app.js:2184
+msgid "Priority"
+msgstr "Priorität"
+
+#: assets/admin/app.js:2185
+msgid "Lower numbers run first."
+msgstr "Niedrigere Zahlen laufen zuerst."
+
+#: assets/admin/app.js:2200
+msgid "After this rule"
+msgstr "Nach dieser Regel"
+
+#: assets/admin/app.js:2203
+msgid "Stop processing other rules"
+msgstr "Weitere Regeln nicht mehr verarbeiten"
+
+#: assets/admin/app.js:2210
+msgid "Conditions"
+msgstr "Bedingungen"
+
+#: assets/admin/app.js:2214
+msgid "All conditions in a group must match. The rule applies when any group matches. A rule without conditions always applies."
+msgstr "Alle Bedingungen einer Gruppe müssen zutreffen. Die Regel greift, wenn eine beliebige Gruppe zutrifft. Eine Regel ohne Bedingungen greift immer."
+
+#: assets/admin/app.js:2253
+msgid "Add condition"
+msgstr "Bedingung hinzufügen"
+
+#: assets/admin/app.js:2269
+msgid "Add an alternative group (or)"
+msgstr "Alternative Gruppe hinzufügen (oder)"
+
+#: assets/admin/app.js:2271
+msgid "Actions"
+msgstr "Aktionen"
+
+#: assets/admin/app.js:2301
+msgid "Add action"
+msgstr "Aktion hinzufügen"
+
+#: assets/admin/app.js:2314
+msgid "Start from a template"
+msgstr "Mit einer Vorlage beginnen"
+
+#. translators: %s: payment method ids.
+#: assets/admin/app.js:2332
+msgid "Needs: %s"
+msgstr "Benötigt: %s"
+
+#: assets/admin/app.js:2345
+msgid "Add this rule"
+msgstr "Diese Regel hinzufügen"
+
+#: assets/admin/app.js:2423
+msgid "Some actions have no payment method. Choose at least one in:"
+msgstr "Einige Aktionen haben keine Zahlungsart. Wähle mindestens eine in:"
+
+#: assets/admin/app.js:2444
+msgid "Rules saved with corrections:"
+msgstr "Regeln mit Korrekturen gespeichert:"
+
+#: assets/admin/app.js:2447
+msgid "Rules saved."
+msgstr "Regeln gespeichert."
+
+#: assets/admin/app.js:2467 assets/admin/app.js:4047
+msgid "Rules"
+msgstr "Regeln"
+
+#: assets/admin/app.js:2468
+msgid "Conditions, limits, fees and discounts"
+msgstr "Bedingungen, Limits, Gebühren und Rabatte"
+
+#: assets/admin/app.js:2472
+msgid "Rules run after the quick matrix, from the lowest priority number. Changes take effect after you save."
+msgstr "Regeln laufen nach der Schnellmatrix, ab der niedrigsten Prioritätszahl. Änderungen gelten nach dem Speichern."
+
+#: assets/admin/app.js:2488
+msgid "Templates"
+msgstr "Vorlagen"
+
+#: assets/admin/app.js:2501
+msgid "Add rule"
+msgstr "Regel hinzufügen"
+
+#: assets/admin/app.js:2503
+msgid "Save rules"
+msgstr "Regeln speichern"
+
+#: assets/admin/app.js:2531
+msgid "Rule enabled"
+msgstr "Regel aktiviert"
+
+#. translators: %d: rule priority.
+#: assets/admin/app.js:2545
+msgid "priority %d"
+msgstr "Priorität %d"
+
+#: assets/admin/app.js:2546
+msgid "stops"
+msgstr "stoppt"
+
+#: assets/admin/app.js:2552
+msgid "Rule actions"
+msgstr "Aktionen der Regel"
+
+#: assets/admin/app.js:2556
+msgid "Move up"
+msgstr "Nach oben"
+
+#: assets/admin/app.js:2566
+msgid "Move down"
+msgstr "Nach unten"
+
+#: assets/admin/app.js:2575
+msgid "Close"
+msgstr "Schließen"
+
+#: assets/admin/app.js:2575
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: assets/admin/app.js:2583
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#. translators: %s: rule name.
+#: assets/admin/app.js:2588
+msgid "%s (copy)"
+msgstr "%s (Kopie)"
+
+#: assets/admin/app.js:2597
+msgid "Delete this rule?"
+msgstr "Diese Regel löschen?"
+
+#: assets/admin/app.js:2612
+msgid "Yes, delete"
+msgstr "Ja, löschen"
+
+#: assets/admin/app.js:2623
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: assets/admin/app.js:2628
+msgid "Delete"
+msgstr "Löschen"
+
+#: assets/admin/app.js:2651
+msgid "No rules yet"
+msgstr "Noch keine Regeln"
+
+#: assets/admin/app.js:2655
+msgid "Start with the quick matrix, or add a rule for limits, countries, fees and discounts."
+msgstr "Beginne mit der Schnellmatrix oder füge eine Regel für Limits, Länder, Gebühren und Rabatte hinzu."
+
+#: assets/admin/app.js:2722 assets/admin/app.js:4048
+msgid "Surcharge restriction"
+msgstr "Aufschlagsbeschränkung"
+
+#: assets/admin/app.js:2723
+msgid "Fees for consumers by payment type"
+msgstr "Gebühren für Verbraucher nach Zahlungstyp"
+
+#: assets/admin/app.js:2727
+msgid "In many countries a shop may not charge consumers extra for paying by card or bank transfer. When this mode is on, positive fees for restricted payment types are not charged to consumers. Discounts are always allowed, and business customers who provide a VAT or tax number are not restricted."
+msgstr "In vielen Ländern darf ein Shop Verbrauchern für Karten- oder Überweisungszahlungen keinen Aufschlag berechnen. Ist dieser Modus aktiv, werden positive Gebühren für beschränkte Zahlungstypen Verbrauchern nicht berechnet. Rabatte sind immer erlaubt, und Geschäftskunden mit USt-IdNr. oder Steuernummer sind nicht beschränkt."
+
+#: assets/admin/app.js:2730 assets/admin/app.js:2920
+msgid "Save"
+msgstr "Speichern"
+
+#: assets/admin/app.js:2741
+msgid "This setting helps you apply rules you have chosen. It is not legal advice: check which surcharge rules apply to your shop and its customers."
+msgstr "Diese Einstellung hilft dir, die von dir gewählten Regeln anzuwenden. Sie ist keine Rechtsberatung: prüfe, welche Aufschlagsregeln für deinen Shop und seine Kunden gelten."
+
+#: assets/admin/app.js:2747
+msgid "Restrict surcharges for consumers"
+msgstr "Aufschläge für Verbraucher beschränken"
+
+#: assets/admin/app.js:2752 assets/admin/app.js:2754
+msgid "Restricted payment types"
+msgstr "Beschränkte Zahlungstypen"
+
+#: assets/admin/app.js:2763
+msgid "Payment method types"
+msgstr "Typen der Zahlungsarten"
+
+#: assets/admin/app.js:2767
+msgid "A payment method without a type is treated as restricted, so a new payment method never starts charging consumers by accident."
+msgstr "Eine Zahlungsart ohne Typ gilt als beschränkt, damit eine neue Zahlungsart nie versehentlich Verbrauchern Gebühren berechnet."
+
+#: assets/admin/app.js:2781 assets/admin/app.js:3515
+msgid "Payment method"
+msgstr "Zahlungsart"
+
+#: assets/admin/app.js:2783
+msgid "Maximum fee (optional)"
+msgstr "Höchstgebühr (optional)"
+
+#: assets/admin/app.js:2800
+msgid "disabled"
+msgstr "deaktiviert"
+
+#. translators: %s: detected payment type.
+#: assets/admin/app.js:2815
+msgid "Detected: %s"
+msgstr "Erkannt: %s"
+
+#: assets/admin/app.js:2816
+msgid "Not set (restricted)"
+msgstr "Nicht festgelegt (beschränkt)"
+
+#: assets/admin/app.js:2842
+msgid "Business customer fields"
+msgstr "Felder für Geschäftskunden"
+
+#: assets/admin/app.js:2847
+msgid "Checkout fields with a VAT or tax number, one per line"
+msgstr "Kassenfelder mit USt-IdNr. oder Steuernummer, eines pro Zeile"
+
+#: assets/admin/app.js:2848
+msgid "A customer counts as a business only when one of these fields is filled. Block checkout fields use their full id, for example namespace/vat-number."
+msgstr "Ein Kunde gilt nur als Unternehmen, wenn eines dieser Felder ausgefüllt ist. Felder der Block-Kasse mit vollständiger ID angeben, zum Beispiel namespace/vat-number."
+
+#: assets/admin/app.js:2898
+msgid "No fallback"
+msgstr "Keine Ersatzzahlungsart"
+
+#: assets/admin/app.js:2918
+msgid "Safety net and display"
+msgstr "Absicherung und Anzeige"
+
+#: assets/admin/app.js:2929
+msgid "Fallback payment method"
+msgstr "Ersatzzahlungsart"
+
+#: assets/admin/app.js:2930
+msgid "Offered when the rules would leave the customer without any payment method. It must be available for the order in WooCommerce."
+msgstr "Wird angeboten, wenn die Regeln dem Kunden keine Zahlungsart lassen würden. Sie muss in WooCommerce für die Bestellung verfügbar sein."
+
+#: assets/admin/app.js:2944
+msgid "Fallback and hide rules"
+msgstr "Ersatzzahlungsart und Ausblenderegeln"
+
+#: assets/admin/app.js:2947
+msgid "Use the fallback even if a rule hides it"
+msgstr "Ersatzzahlungsart auch verwenden, wenn eine Regel sie ausblendet"
+
+#: assets/admin/app.js:2957
+msgid "Message when no payment method is available"
+msgstr "Meldung, wenn keine Zahlungsart verfügbar ist"
+
+#: assets/admin/app.js:2958
+msgid "Leave empty to keep the WooCommerce message."
+msgstr "Leer lassen, um die WooCommerce-Meldung zu behalten."
+
+#: assets/admin/app.js:2970
+msgid "Classic checkout display"
+msgstr "Anzeige in der klassischen Kasse"
+
+#: assets/admin/app.js:2977
+msgid "Unavailable payment methods"
+msgstr "Nicht verfügbare Zahlungsarten"
+
+#: assets/admin/app.js:2980
+msgid "Show unavailable payment methods with the reason"
+msgstr "Nicht verfügbare Zahlungsarten mit Grund anzeigen"
+
+#: assets/admin/app.js:2990
+msgid "Heading of the list"
+msgstr "Überschrift der Liste"
+
+#: assets/admin/app.js:2991
+msgid "The list uses the template checkout/unavailable-methods.php, which your theme can override."
+msgstr "Die Liste nutzt die Vorlage checkout/unavailable-methods.php, die dein Theme überschreiben kann."
+
+#: assets/admin/app.js:3004
+msgid "Checkout display"
+msgstr "Anzeige in der Kasse"
+
+#: assets/admin/app.js:3011
+msgid "Fee next to the method name"
+msgstr "Gebühr neben dem Namen der Zahlungsart"
+
+#: assets/admin/app.js:3014
+msgid "Show the fee or discount next to the payment method name (classic checkout)"
+msgstr "Gebühr oder Rabatt neben dem Namen der Zahlungsart anzeigen (klassische Kasse)"
+
+#: assets/admin/app.js:3024
+msgid "Express buttons in the checkout block"
+msgstr "Express-Schaltflächen in der Block-Kasse"
+
+#: assets/admin/app.js:3025
+msgid "One per line: client name=payment method id, for example googlepay=stripe. Express buttons follow the rules of that payment method and never get a fee."
+msgstr "Eine pro Zeile: Client-Name=ID der Zahlungsart, zum Beispiel googlepay=stripe. Express-Schaltflächen folgen den Regeln dieser Zahlungsart und erhalten nie eine Gebühr."
+
+#: assets/admin/app.js:3049
+msgid "Maintenance"
+msgstr "Wartung"
+
+#: assets/admin/app.js:3055
+msgid "Write every decision to the WooCommerce log (source: beziworld-payment-rules)"
+msgstr "Jede Entscheidung im WooCommerce-Protokoll speichern (Quelle: beziworld-payment-rules)"
+
+#: assets/admin/app.js:3062
+msgid "Keep rules and settings when the plugin is deleted"
+msgstr "Regeln und Einstellungen beim Löschen des Plugins behalten"
+
+#. translators: %s: rule name.
+#: assets/admin/app.js:3081
+msgid "Rule \"%s\" matched."
+msgstr "Regel „%s“ trifft zu."
+
+#. translators: %s: rule name.
+#: assets/admin/app.js:3084
+msgid "Rule \"%s\" stopped further rules."
+msgstr "Regel „%s“ hat weitere Regeln gestoppt."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3087
+msgid "%1$s hidden by \"%2$s\"."
+msgstr "%1$s ausgeblendet durch „%2$s“."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3090
+msgid "%1$s not in the \"show only\" list of \"%2$s\"."
+msgstr "%1$s nicht in der „nur anzeigen“-Liste von „%2$s“."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3093
+msgid "%1$s shown as unavailable by \"%2$s\"."
+msgstr "%1$s als nicht verfügbar angezeigt durch „%2$s“."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3096
+msgid "%1$s outside the amount limit of \"%2$s\"."
+msgstr "%1$s außerhalb des Betragslimits von „%2$s“."
+
+#. translators: %s: payment method.
+#: assets/admin/app.js:3099
+msgid "No method was left, so the fallback %s is offered."
+msgstr "Keine Zahlungsart blieb übrig, daher wird die Ersatzzahlungsart %s angeboten."
+
+#: assets/admin/app.js:3101
+msgid "No payment method is left for this order."
+msgstr "Für diese Bestellung bleibt keine Zahlungsart übrig."
+
+#. translators: 1: amount, 2: payment method, 3: rule name.
+#: assets/admin/app.js:3104
+msgid "Fee %1$s for %2$s from \"%3$s\"."
+msgstr "Gebühr %1$s für %2$s aus „%3$s“."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3107
+msgid "Fee for %1$s from \"%2$s\" not charged: restricted payment type for consumers."
+msgstr "Gebühr für %1$s aus „%2$s“ nicht berechnet: beschränkter Zahlungstyp für Verbraucher."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3110
+msgid "Fee for %1$s from \"%2$s\" not charged: the payment method has no type."
+msgstr "Gebühr für %1$s aus „%2$s“ nicht berechnet: die Zahlungsart hat keinen Typ."
+
+#. translators: 1: payment method, 2: rule name.
+#: assets/admin/app.js:3113
+msgid "Fee for %1$s from \"%2$s\" reduced to the maximum fee."
+msgstr "Gebühr für %1$s aus „%2$s“ auf die Höchstgebühr reduziert."
+
+#: assets/admin/app.js:3115
+msgid "Express payments never get a fee."
+msgstr "Express-Zahlungen erhalten nie eine Gebühr."
+
+#: assets/admin/app.js:3176 assets/admin/app.js:3189 assets/admin/app.js:3327
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: assets/admin/app.js:3181 assets/admin/app.js:3316
+msgid "Not chosen yet"
+msgstr "Noch nicht gewählt"
+
+#: assets/admin/app.js:3239 assets/admin/app.js:4050
+msgid "Simulator"
+msgstr "Simulator"
+
+#: assets/admin/app.js:3240
+msgid "What would the customer see?"
+msgstr "Was würde der Kunde sehen?"
+
+#: assets/admin/app.js:3244
+msgid "Describe an order and see which payment methods remain, which fees apply and which rule decided. The simulator uses the saved configuration."
+msgstr "Beschreibe eine Bestellung und sieh, welche Zahlungsarten bleiben, welche Gebühren gelten und welche Regel entschieden hat. Der Simulator nutzt die gespeicherte Konfiguration."
+
+#: assets/admin/app.js:3250 assets/admin/app.js:3664
+msgid "Checking..."
+msgstr "Wird geprüft..."
+
+#: assets/admin/app.js:3250
+msgid "Run simulation"
+msgstr "Simulation starten"
+
+#: assets/admin/app.js:3253
+msgid "Delivery"
+msgstr "Lieferung"
+
+#: assets/admin/app.js:3261
+msgid "Shipping cost"
+msgstr "Versandkosten"
+
+#: assets/admin/app.js:3279
+msgid "Products total"
+msgstr "Produktsumme"
+
+#: assets/admin/app.js:3280
+msgid "Quantity of each product"
+msgstr "Menge je Produkt"
+
+#: assets/admin/app.js:3298
+msgid "Coupons"
+msgstr "Gutscheine"
+
+#: assets/admin/app.js:3302
+msgid "Coupon code"
+msgstr "Gutscheincode"
+
+#: assets/admin/app.js:3309
+msgid "Customer and payment"
+msgstr "Kunde und Zahlung"
+
+#: assets/admin/app.js:3315
+msgid "Chosen payment method"
+msgstr "Gewählte Zahlungsart"
+
+#: assets/admin/app.js:3349
+msgid "Logged in"
+msgstr "Angemeldet"
+
+#: assets/admin/app.js:3356
+msgid "Business with a VAT number"
+msgstr "Unternehmen mit USt-IdNr."
+
+#: assets/admin/app.js:3363
+msgid "Express payment button"
+msgstr "Express-Zahlungsschaltfläche"
+
+#: assets/admin/app.js:3374
+msgid "Payment methods offered"
+msgstr "Angebotene Zahlungsarten"
+
+#: assets/admin/app.js:3385
+msgid "(preselected)"
+msgstr "(vorausgewählt)"
+
+#: assets/admin/app.js:3386
+msgid "(fallback)"
+msgstr "(Ersatz)"
+
+#: assets/admin/app.js:3389
+msgid "None"
+msgstr "Keine"
+
+#: assets/admin/app.js:3395
+msgid "Hidden or unavailable"
+msgstr "Ausgeblendet oder nicht verfügbar"
+
+#: assets/admin/app.js:3409 assets/admin/app.js:3519
+msgid "Fees and discounts"
+msgstr "Gebühren und Rabatte"
+
+#: assets/admin/app.js:3421
+msgid "No fee for the chosen payment method."
+msgstr "Keine Gebühr für die gewählte Zahlungsart."
+
+#: assets/admin/app.js:3421
+msgid "Fees apply only after the customer chooses a payment method."
+msgstr "Gebühren gelten erst, nachdem der Kunde eine Zahlungsart gewählt hat."
+
+#: assets/admin/app.js:3423
+msgid "How the decision was made"
+msgstr "Wie die Entscheidung zustande kam"
+
+#: assets/admin/app.js:3431
+msgid "No rule matched this order."
+msgstr "Keine Regel trifft auf diese Bestellung zu."
+
+#: assets/admin/app.js:3475 assets/admin/app.js:4051
+msgid "Report"
+msgstr "Bericht"
+
+#: assets/admin/app.js:3476
+msgid "Payment methods in placed orders"
+msgstr "Zahlungsarten in aufgegebenen Bestellungen"
+
+#: assets/admin/app.js:3480
+msgid "Counted when an order is placed, in the store currency. Orders placed before the plugin was installed are not included."
+msgstr "Gezählt beim Aufgeben der Bestellung, in der Shopwährung. Bestellungen vor der Installation des Plugins sind nicht enthalten."
+
+#: assets/admin/app.js:3488
+msgid "Last 7 days"
+msgstr "Letzte 7 Tage"
+
+#: assets/admin/app.js:3489
+msgid "Last 30 days"
+msgstr "Letzte 30 Tage"
+
+#: assets/admin/app.js:3490
+msgid "Last 90 days"
+msgstr "Letzte 90 Tage"
+
+#: assets/admin/app.js:3491
+msgid "Last 365 days"
+msgstr "Letzte 365 Tage"
+
+#: assets/admin/app.js:3496
+msgid "Loading..."
+msgstr "Wird geladen..."
+
+#: assets/admin/app.js:3501
+msgid "No orders in this period"
+msgstr "Keine Bestellungen in diesem Zeitraum"
+
+#: assets/admin/app.js:3516
+msgid "Orders"
+msgstr "Bestellungen"
+
+#: assets/admin/app.js:3517
+msgid "Share"
+msgstr "Anteil"
+
+#: assets/admin/app.js:3518
+msgid "Revenue"
+msgstr "Umsatz"
+
+#: assets/admin/app.js:3531
+msgid "No payment needed"
+msgstr "Keine Zahlung nötig"
+
+#: assets/admin/app.js:3544
+msgid "Rules matched in placed orders"
+msgstr "In aufgegebenen Bestellungen zutreffende Regeln"
+
+#: assets/admin/app.js:3611
+msgid "The file is not valid JSON."
+msgstr "Die Datei ist kein gültiges JSON."
+
+#: assets/admin/app.js:3620
+msgid "Imported with corrections:"
+msgstr "Mit Korrekturen importiert:"
+
+#: assets/admin/app.js:3621
+msgid "Configuration imported."
+msgstr "Konfiguration importiert."
+
+#: assets/admin/app.js:3636
+msgid "Error"
+msgstr "Fehler"
+
+#: assets/admin/app.js:3637
+msgid "Warning"
+msgstr "Warnung"
+
+#: assets/admin/app.js:3638
+msgid "Note"
+msgstr "Hinweis"
+
+#: assets/admin/app.js:3653
+msgid "Diagnostics"
+msgstr "Diagnose"
+
+#: assets/admin/app.js:3654
+msgid "Configuration check"
+msgstr "Konfigurationsprüfung"
+
+#: assets/admin/app.js:3658
+msgid "Finds rules that point to removed payment or shipping methods, fees that will not be charged and settings that leave customers without a way to pay."
+msgstr "Findet Regeln, die auf entfernte Zahlungs- oder Versandarten verweisen, Gebühren, die nicht berechnet werden, und Einstellungen, die Kunden ohne Zahlungsmöglichkeit lassen."
+
+#: assets/admin/app.js:3661
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: assets/admin/app.js:3680
+msgid "No problems found."
+msgstr "Keine Probleme gefunden."
+
+#: assets/admin/app.js:3691
+msgid "Import and export"
+msgstr "Import und Export"
+
+#: assets/admin/app.js:3692
+msgid "Move the configuration between stores"
+msgstr "Konfiguration zwischen Shops übertragen"
+
+#: assets/admin/app.js:3696
+msgid "The file holds the rules, the quick matrix and the settings. Importing replaces all three. Payment method ids must match in the target store."
+msgstr "Die Datei enthält die Regeln, die Schnellmatrix und die Einstellungen. Der Import ersetzt alle drei. Die IDs der Zahlungsarten müssen im Ziel-Shop übereinstimmen."
+
+#: assets/admin/app.js:3703
+msgid "Download export"
+msgstr "Export herunterladen"
+
+#: assets/admin/app.js:3707
+msgid "Importing..."
+msgstr "Wird importiert..."
+
+#: assets/admin/app.js:3707
+msgid "Import from file"
+msgstr "Aus Datei importieren"
+
+#: assets/admin/app.js:3714
+msgid "The same is available from the command line: wp bwpr export, wp bwpr import, wp bwpr diagnose and wp bwpr simulate."
+msgstr "Dasselbe gibt es auf der Kommandozeile: wp bwpr export, wp bwpr import, wp bwpr diagnose und wp bwpr simulate."
+
+#: assets/admin/app.js:3746
+msgid "Copied"
+msgstr "Kopiert"
+
+#: assets/admin/app.js:3746
+msgid "Copy"
+msgstr "Kopieren"
+
+#: assets/admin/app.js:3782
+msgid "Beziworld - Payment Rules for WooCommerce is designed, built and maintained by Beziworld, a software studio from Poland."
+msgstr "Beziworld - Zahlungsregeln für WooCommerce wird von Beziworld, einem Softwarestudio aus Polen, entworfen, entwickelt und gepflegt."
+
+#: assets/admin/app.js:3797
+msgid "Visit beziworld.eu"
+msgstr "beziworld.eu besuchen"
+
+#: assets/admin/app.js:3798
+msgid "Plugin page"
+msgstr "Plugin-Seite"
+
+#: assets/admin/app.js:3810
+msgid "Support the development"
+msgstr "Entwicklung unterstützen"
+
+#: assets/admin/app.js:3811
+msgid "Voluntary bank transfer"
+msgstr "Freiwillige Überweisung"
+
+#: assets/admin/app.js:3815
+msgid "The plugin is free and stays free. If it saves you time, you can support its further development with a voluntary bank transfer. It is entirely optional and does not unlock any features."
+msgstr "Das Plugin ist kostenlos und bleibt es. Wenn es dir Zeit spart, kannst du seine Weiterentwicklung mit einer freiwilligen Überweisung unterstützen. Das ist völlig freiwillig und schaltet keine Funktionen frei."
+
+#: assets/admin/app.js:3822
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: assets/admin/app.js:3823
+msgid "Account number"
+msgstr "Kontonummer"
+
+#: assets/admin/app.js:3824
+msgid "IBAN (transfers from abroad)"
+msgstr "IBAN (Überweisungen aus dem Ausland)"
+
+#: assets/admin/app.js:3825
+msgid "SWIFT"
+msgstr "SWIFT"
+
+#: assets/admin/app.js:3826
+msgid "Transfer title"
+msgstr "Verwendungszweck"
+
+#: assets/admin/app.js:3828
+msgid "Thank you. Every contribution goes into maintenance, compatibility updates and new features."
+msgstr "Vielen Dank. Jeder Beitrag fließt in Wartung, Kompatibilitätsupdates und neue Funktionen."
+
+#: assets/admin/app.js:3904
+msgid "Sections"
+msgstr "Bereiche"
+
+#: assets/admin/app.js:3909 assets/admin/app.js:4182
+msgid "Payment rules sections"
+msgstr "Bereiche der Zahlungsregeln"
+
+#: assets/admin/app.js:4036
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: assets/admin/app.js:4052
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: assets/admin/app.js:4069
+msgid "Dark"
+msgstr "Dunkel"
+
+#: assets/admin/app.js:4070
+msgid "Light"
+msgstr "Hell"
+
+#: assets/admin/app.js:4071
+msgid "Auto"
+msgstr "Automatisch"
+
+#. translators: %s: theme name.
+#: assets/admin/app.js:4100
+msgid "Theme: %s"
+msgstr "Schema: %s"
+
+#: assets/admin/app.js:4238
+msgid "Documentation"
+msgstr "Dokumentation"
+
+#: assets/admin/app.js:4239
+msgid "Support"
+msgstr "Support"
+
+#: blocks/payment-methods/editor.js:60
+msgid "No payment methods are enabled in WooCommerce."
+msgstr "In WooCommerce ist keine Zahlungsart aktiviert."
+
+#: blocks/payment-methods/block.json
+msgctxt "block title"
+msgid "Payment methods"
+msgstr "Zahlungsarten"
+
+#: blocks/payment-methods/block.json
+msgctxt "block description"
+msgid "Shows which payment methods the current cart can use, following the payment rules."
+msgstr "Zeigt, welche Zahlungsarten der aktuelle Warenkorb gemäß den Zahlungsregeln nutzen kann."
+
+#: blocks/payment-methods/block.json
+msgctxt "block keyword"
+msgid "payment"
+msgstr "Zahlung"
+
+#: blocks/payment-methods/block.json
+msgctxt "block keyword"
+msgid "gateway"
+msgstr "Zahlungsanbieter"
+
+#: blocks/payment-methods/block.json
+msgctxt "block keyword"
+msgid "checkout"
+msgstr "Kasse"

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "beziworld-payment-rules/payment-methods",
+	"title": "Payment methods",
+	"category": "woocommerce",
+	"icon": "money-alt",
+	"description": "Shows which payment methods the current cart can use, following the payment rules.",
+	"keywords": [ "payment", "gateway", "checkout" ],
+	"textdomain": "beziworld-payment-rules-for-woocommerce",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"showUnavailable": { "type": "boolean", "default": true },
+		"showDescriptions": { "type": "boolean", "default": false },
+		"showIcons": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "bwpr-payment-methods-editor"
+}
