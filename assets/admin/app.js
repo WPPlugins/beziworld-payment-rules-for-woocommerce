@@ -3656,7 +3656,7 @@
 						null,
 						h(
 							'table',
-							{ className: 'bw-table' },
+							{ className: 'bw-table bwpr-report-table' },
 							h(
 								'thead',
 								null,

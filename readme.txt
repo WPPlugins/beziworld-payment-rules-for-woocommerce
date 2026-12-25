@@ -4,7 +4,7 @@ Tags: payment methods, payment gateways, conditional payments, cash on delivery,
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,11 @@ Use the "Report a problem" form on the plugin page: https://beziworld.eu/projekt
 
 == Changelog ==
 
+= 1.1.1 =
+* Improved: even spacing between cards, sections, fields and buttons on every screen of the plugin, also on phones.
+* Improved: on narrow screens tables scroll inside their card.
+* Fixed: the report table ran past the edge of its card on phones.
+
 = 1.1.0 =
 * New: the checkout block shows badges, changed titles and descriptions, fees and the reasons of unavailable payment methods in a panel below the payment list.
 * New: the position of payment methods works in the checkout block.
@@ -170,6 +175,9 @@ Use the "Report a problem" form on the plugin page: https://beziworld.eu/projekt
 * "About the author" tab with the author details and an optional way to support the development, linked from the Plugins screen.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Even spacing on every screen of the plugin and better layouts on phones. Settings and data stay as they are.
 
 = 1.1.0 =
 Fixes unavailable payment methods on the order-pay page and rules for the first order. The checkout block now shows badges and reasons below the payment list.
