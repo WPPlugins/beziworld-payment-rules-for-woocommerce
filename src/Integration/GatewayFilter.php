@@ -9,6 +9,7 @@ namespace Beziworld\PaymentRules\Integration;
 
 use Beziworld\PaymentRules\Decisions;
 use Beziworld\PaymentRules\Engine\Context;
+use Beziworld\PaymentRules\Engine\Result;
 use Beziworld\PaymentRules\Storage\Settings;
 use Beziworld\PaymentRules\Support\Request;
 
@@ -24,6 +25,13 @@ defined( 'ABSPATH' ) || exit;
  * renewals and payment method changes) are left untouched.
  */
 final class GatewayFilter {
+
+	/**
+	 * Result for the order being paid on the order-pay page of this request.
+	 *
+	 * @var Result|null
+	 */
+	private static $order_result = null;
 
 	/**
 	 * Registers the filters.
@@ -55,12 +63,18 @@ final class GatewayFilter {
 		$allowed   = $result->allowed;
 
 		if ( $order instanceof \WC_Order ) {
-			$allowed = self::fee_equivalent( $order, $allowed, $available );
+			$allowed            = self::fee_equivalent( $order, $allowed, $available );
+			self::$order_result = $result;
 		}
 
-		// The classic checkout shows disabled gateways greyed out with their reason.
+		/*
+		 * The classic checkout shows disabled gateways greyed out with their
+		 * reason. When an existing order is paid, WooCommerce accepts every
+		 * gateway in this list and runs no checkout validation, so a disabled
+		 * gateway is never added there; its reason is printed below the list.
+		 */
 		$display = $allowed;
-		if ( Presentation::is_classic_display() ) {
+		if ( null === $order && Presentation::is_classic_display() ) {
 			foreach ( array_keys( $result->disabled ) as $id ) {
 				if ( in_array( $id, $available, true ) && ! in_array( $id, $display, true ) ) {
 					$display[] = $id;
@@ -87,6 +101,13 @@ final class GatewayFilter {
 		self::preselect( $context, $result->default, $allowed );
 
 		return $filtered;
+	}
+
+	/**
+	 * Result for the order being paid in this request, or null.
+	 */
+	public static function order_result(): ?Result {
+		return self::$order_result;
 	}
 
 	/**

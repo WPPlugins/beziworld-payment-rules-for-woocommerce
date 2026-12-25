@@ -439,6 +439,26 @@
 		);
 	}
 
+	/**
+	 * Whether a fee action only gives discounts.
+	 */
+	function isDiscount( action ) {
+		if ( action.mode !== 'tiered' ) {
+			return parseFloat( action.amount ) < 0;
+		}
+		var amounts = ( action.tiers || [] )
+			.map( function ( tier ) {
+				return parseFloat( tier.amount ) || 0;
+			} )
+			.filter( Boolean );
+		return (
+			amounts.length > 0 &&
+			amounts.every( function ( amount ) {
+				return amount < 0;
+			} )
+		);
+	}
+
 	function feeText( action, schema ) {
 		if ( action.mode === 'tiered' ) {
 			return __( 'tiered', 'beziworld-payment-rules-for-woocommerce' );
@@ -464,7 +484,7 @@
 				show_only: _x( 'show only', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 				disable: _x( 'show as unavailable', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 				limit: _x( 'amount limit', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
-				fee: parseFloat( action.amount ) < 0 ? _x( 'discount', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ) : _x( 'fee', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
+				fee: isDiscount( action ) ? _x( 'discount', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ) : _x( 'fee', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 				highlight: _x( 'badge', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 				position: _x( 'order', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 				default: _x( 'preselect', 'action without payment methods', 'beziworld-payment-rules-for-woocommerce' ),
@@ -497,7 +517,7 @@
 					action.max !== '' && action.max !== undefined ? money( action.max, schema ) : '∞'
 				);
 			case 'fee':
-				return parseFloat( action.amount ) < 0
+				return isDiscount( action )
 					? /* translators: 1: amount, 2: list of payment methods. */ sprintf( __( 'discount %1$s for %2$s', 'beziworld-payment-rules-for-woocommerce' ), feeText( action, schema ), gateways )
 					: /* translators: 1: amount, 2: list of payment methods. */ sprintf( __( 'fee %1$s for %2$s', 'beziworld-payment-rules-for-woocommerce' ), feeText( action, schema ), gateways );
 			case 'highlight':
@@ -1092,6 +1112,7 @@
 					max: '',
 					base: defaultBase( 'excl' ),
 					taxable: true,
+					tax_mode: 'class',
 					tax_class: '',
 					label: '',
 					tiers: [],
@@ -1163,12 +1184,12 @@
 			{
 				id: 'cod-fee',
 				title: __( 'Cash on delivery fee', 'beziworld-payment-rules-for-woocommerce' ),
-				text: __( 'Adds a fixed fee of 5 for cash on delivery.', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Adds a fixed fee of 5 for cash on delivery, taxed like the products.', 'beziworld-payment-rules-for-woocommerce' ),
 				gateways: [ 'cod' ],
 				rule: {
 					name: __( 'Cash on delivery fee', 'beziworld-payment-rules-for-woocommerce' ),
 					groups: [],
-					actions: [ Object.assign( newAction( 'fee' ), { gateways: [ 'cod' ], amount: '5', label: __( 'Cash on delivery fee', 'beziworld-payment-rules-for-woocommerce' ) } ) ],
+					actions: [ Object.assign( newAction( 'fee' ), { gateways: [ 'cod' ], amount: '5', tax_mode: 'cart', label: __( 'Cash on delivery fee', 'beziworld-payment-rules-for-woocommerce' ) } ) ],
 				},
 			},
 			{
@@ -1235,6 +1256,88 @@
 						{ type: 'position', gateways: [ 'bacs' ], position: 1 },
 						{ type: 'highlight', gateways: [ 'bacs' ], badge: __( 'For companies', 'beziworld-payment-rules-for-woocommerce' ) },
 					],
+				},
+			},
+			{
+				id: 'cod-fee-tiered',
+				title: __( 'Cash on delivery fee that falls with the order', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Charges 10 for small orders, 5 from 150 and nothing from 300, taxed like the products.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'cod' ],
+				rule: {
+					name: __( 'Cash on delivery fee by order amount', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [],
+					actions: [
+						Object.assign( newAction( 'fee' ), {
+							gateways: [ 'cod' ],
+							mode: 'tiered',
+							tax_mode: 'cart',
+							base: base,
+							label: __( 'Cash on delivery fee', 'beziworld-payment-rules-for-woocommerce' ),
+							tiers: [
+								{ from: '0', amount: '10', mode: 'fixed' },
+								{ from: '150', amount: '5', mode: 'fixed' },
+								{ from: '300', amount: '0', mode: 'fixed' },
+							],
+						} ),
+					],
+				},
+			},
+			{
+				id: 'cod-returning',
+				title: __( 'Cash on delivery for returning customers', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Shows cash on delivery as unavailable to guests and on the first order, with the reason.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'cod' ],
+				rule: {
+					name: __( 'Cash on delivery from the second order', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [
+						[ { type: 'customer_logged_in', value: false } ],
+						[ { type: 'customer_order_count', operator: 'lt', value: '1', value2: '' } ],
+					],
+					actions: [ { type: 'disable', gateways: [ 'cod' ], notice: __( 'Cash on delivery is available from your second order. Log in if you have an account.', 'beziworld-payment-rules-for-woocommerce' ) } ],
+				},
+			},
+			{
+				id: 'cod-courier-text',
+				title: __( 'Clearer name for cash on delivery', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Explains that the courier takes cash and cards. Skips local pickup.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'cod' ],
+				rule: {
+					name: __( 'Cash on delivery: pay the courier', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [ [ { type: 'needs_shipping', value: true }, { type: 'shipping_method', operator: 'not_in', value: [ 'local_pickup' ], match: 'any' } ] ],
+					actions: [ { type: 'rename', gateways: [ 'cod' ], title: __( 'Pay the courier', 'beziworld-payment-rules-for-woocommerce' ), description: __( 'Pay in cash or by card when you receive the parcel.', 'beziworld-payment-rules-for-woocommerce' ) } ],
+				},
+			},
+			{
+				id: 'backorder-no-cod',
+				title: __( 'No cash on delivery for products on backorder', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Shows cash on delivery as unavailable while the order waits for stock.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'cod' ],
+				rule: {
+					name: __( 'No cash on delivery on backorder', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [ [ { type: 'stock_status', operator: 'in', value: [ 'onbackorder', 'backordered' ], match: 'any' } ] ],
+					actions: [ { type: 'disable', gateways: [ 'cod' ], notice: __( 'Your order contains products on backorder. Please choose an online payment.', 'beziworld-payment-rules-for-woocommerce' ) } ],
+				},
+			},
+			{
+				id: 'heavy-no-cod',
+				title: __( 'No cash on delivery for heavy parcels', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Shows cash on delivery as unavailable above 30 in the store weight unit.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'cod' ],
+				rule: {
+					name: __( 'No cash on delivery above 30', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [ [ { type: 'cart_weight', operator: 'gt', value: '30', value2: '' } ] ],
+					actions: [ { type: 'disable', gateways: [ 'cod' ], notice: __( 'Cash on delivery is not available for parcels this heavy.', 'beziworld-payment-rules-for-woocommerce' ) } ],
+				},
+			},
+			{
+				id: 'transfer-minimum',
+				title: __( 'Bank transfer from an amount', 'beziworld-payment-rules-for-woocommerce' ),
+				text: __( 'Offers bank transfer for orders of at least 50.', 'beziworld-payment-rules-for-woocommerce' ),
+				gateways: [ 'bacs' ],
+				rule: {
+					name: __( 'Bank transfer from 50', 'beziworld-payment-rules-for-woocommerce' ),
+					groups: [],
+					actions: [ { type: 'limit', gateways: [ 'bacs' ], min: '50', max: '', base: base, notice: __( 'Bank transfer is available for orders of at least 50.', 'beziworld-payment-rules-for-woocommerce' ) } ],
 				},
 			},
 		] );
@@ -1723,7 +1826,7 @@
 			h(
 				'p',
 				{ className: 'bw-field__hint' },
-				__( 'The tier with the highest "from" amount that the order reaches applies.', 'beziworld-payment-rules-for-woocommerce' )
+				__( 'The tier with the highest "from" amount that the order reaches applies. Use a negative fee for a discount.', 'beziworld-payment-rules-for-woocommerce' )
 			),
 			tiers.map( function ( tier, index ) {
 				var base = props.id + '-t' + index;
@@ -1945,7 +2048,7 @@
 						id: id + '-label',
 						maxLength: 80,
 						value: action.label,
-						placeholder: __( 'Payment fee', 'beziworld-payment-rules-for-woocommerce' ),
+						placeholder: isDiscount( action ) ? __( 'Payment discount', 'beziworld-payment-rules-for-woocommerce' ) : __( 'Payment fee', 'beziworld-payment-rules-for-woocommerce' ),
 						onChange: function ( v ) {
 							set( 'label', v );
 						},
@@ -1953,16 +2056,26 @@
 				),
 				h(
 					Field,
-					{ id: id + '-tax', label: __( 'Tax class', 'beziworld-payment-rules-for-woocommerce' ) },
+					{
+						id: id + '-tax',
+						label: __( 'Tax class', 'beziworld-payment-rules-for-woocommerce' ),
+						hint:
+							action.tax_mode === 'cart'
+								? __( 'Works like shipping taxed by cart items: the standard rate when any product uses it, otherwise the first class from the tax settings. Without taxable products the fee has no tax.', 'beziworld-payment-rules-for-woocommerce' )
+								: __( 'A discount always lowers the tax of the products, whatever the class.', 'beziworld-payment-rules-for-woocommerce' ),
+					},
 					h( Select, {
 						id: id + '-tax',
-						value: action.tax_class || '',
+						// The prefix keeps the products option apart from a tax class with any name.
+						value: action.tax_mode === 'cart' ? 'cart' : 'class:' + ( action.tax_class || '' ),
 						onChange: function ( v ) {
-							set( 'tax_class', v );
+							props.merge( v === 'cart' ? { tax_mode: 'cart' } : { tax_mode: 'class', tax_class: v.slice( 6 ) } );
 						},
-						options: ( schema.tax_classes || [] ).map( function ( c ) {
-							return { value: c.slug, label: c.name };
-						} ),
+						options: [ { value: 'cart', label: __( 'Same as the products in the cart', 'beziworld-payment-rules-for-woocommerce' ) } ].concat(
+							( schema.tax_classes || [] ).map( function ( c ) {
+								return { value: 'class:' + c.slug, label: c.name };
+							} )
+						),
 					} )
 				),
 				h(
@@ -1991,6 +2104,10 @@
 			var copy = clone( action );
 			copy[ key ] = value;
 			props.onChange( copy );
+		}
+
+		function merge( values ) {
+			props.onChange( Object.assign( clone( action ), values ) );
 		}
 
 		var types = Object.keys( labels );
@@ -2035,7 +2152,7 @@
 					);
 					break;
 				case 'fee':
-					details = h( FeeDetails, { id: id, action: action, schema: schema, set: set } );
+					details = h( FeeDetails, { id: id, action: action, schema: schema, set: set, merge: merge } );
 					break;
 				case 'highlight':
 					details = h(
@@ -2121,13 +2238,19 @@
 					: null
 			),
 			details,
+			action.type === 'highlight' || action.type === 'rename'
+				? h( 'p', { className: 'bw-field__hint' }, __( 'The classic checkout changes the payment method itself. The checkout block has no way to do that, so it shows the text below the list of payment methods.', 'beziworld-payment-rules-for-woocommerce' ) )
+				: null,
 			withNotice
 				? h(
 						Field,
 						{
 							id: id + '-notice',
 							label: __( 'Reason shown to the customer (optional)', 'beziworld-payment-rules-for-woocommerce' ),
-							hint: __( 'Displayed in the classic checkout next to unavailable payment methods.', 'beziworld-payment-rules-for-woocommerce' ),
+							hint:
+								action.type === 'disable'
+									? __( 'Shown next to the payment method in the classic checkout, and below the list of payment methods in the checkout block and on the order payment page.', 'beziworld-payment-rules-for-woocommerce' )
+									: __( 'Shown when "Show unavailable payment methods with the reason" is on in the settings.', 'beziworld-payment-rules-for-woocommerce' ),
 						},
 						h( TextInput, { id: id + '-notice', maxLength: 200, value: action.notice, onChange: function ( v ) {
 							set( 'notice', v );
@@ -2845,7 +2968,7 @@
 				{
 					id: 'bwpr-vat-fields',
 					label: __( 'Checkout fields with a VAT or tax number, one per line', 'beziworld-payment-rules-for-woocommerce' ),
-					hint: __( 'A customer counts as a business only when one of these fields is filled. Block checkout fields use their full id, for example namespace/vat-number.', 'beziworld-payment-rules-for-woocommerce' ),
+					hint: __( 'A customer counts as a business only when one of these fields holds a number. Block checkout fields use their full id, for example namespace/vat-number.', 'beziworld-payment-rules-for-woocommerce' ),
 				},
 				h( 'textarea', {
 					id: 'bwpr-vat-fields',
@@ -2860,6 +2983,22 @@
 						);
 					},
 				} )
+			),
+			h(
+				'div',
+				{ className: 'bw-field' },
+				h( Switch, {
+					checked: settings.validate_vat,
+					label: __( 'Accept only correctly built numbers', 'beziworld-payment-rules-for-woocommerce' ),
+					onChange: function ( v ) {
+						set( 'validate_vat', v );
+					},
+				} ),
+				h(
+					'p',
+					{ className: 'bw-field__hint' },
+					__( 'Checks the control digit of a Polish NIP and the structure of EU VAT numbers, so a consumer who types anything into the field is not charged a restricted fee. The number is not looked up in any register.', 'beziworld-payment-rules-for-woocommerce' )
+				)
 			)
 		);
 	}
@@ -2967,7 +3106,7 @@
 					} )
 				)
 			),
-			h( 'h3', { className: 'bwpr-section-title' }, __( 'Classic checkout display', 'beziworld-payment-rules-for-woocommerce' ) ),
+			h( 'h3', { className: 'bwpr-section-title' }, __( 'Reasons for the customer', 'beziworld-payment-rules-for-woocommerce' ) ),
 			h(
 				'div',
 				{ className: 'bw-grid' },
@@ -2988,7 +3127,7 @@
 					{
 						id: 'bwpr-unavailable-title',
 						label: __( 'Heading of the list', 'beziworld-payment-rules-for-woocommerce' ),
-						hint: __( 'The list uses the template checkout/unavailable-methods.php, which your theme can override.', 'beziworld-payment-rules-for-woocommerce' ),
+						hint: __( 'The classic checkout uses the template checkout/unavailable-methods.php, which your theme can override.', 'beziworld-payment-rules-for-woocommerce' ),
 					},
 					h( TextInput, {
 						id: 'bwpr-unavailable-title',
@@ -3011,9 +3150,21 @@
 				h( 'span', { className: 'bw-field__label', title: __( 'Fee next to the method name', 'beziworld-payment-rules-for-woocommerce' ) }, __( 'Fee next to the method name', 'beziworld-payment-rules-for-woocommerce' ) ),
 				h( Switch, {
 					checked: settings.show_fee_in_title,
-					label: __( 'Show the fee or discount next to the payment method name (classic checkout)', 'beziworld-payment-rules-for-woocommerce' ),
+					label: __( 'Show the fee or discount of every payment method before it is chosen', 'beziworld-payment-rules-for-woocommerce' ),
 					onChange: function ( v ) {
 						set( 'show_fee_in_title', v );
+					},
+				} )
+			),
+			h(
+				'div',
+				{ className: 'bw-field' },
+				h( 'span', { className: 'bw-field__label' }, __( 'Notes in the checkout block', 'beziworld-payment-rules-for-woocommerce' ) ),
+				h( Switch, {
+					checked: settings.show_block_notes,
+					label: __( 'Show badges, fees, texts and reasons below the list of payment methods', 'beziworld-payment-rules-for-woocommerce' ),
+					onChange: function ( v ) {
+						set( 'show_block_notes', v );
 					},
 				} )
 			),
@@ -4262,6 +4413,7 @@
 		ruleSummary: ruleSummary,
 		actionSummary: actionSummary,
 		conditionSummary: conditionSummary,
+		ruleTemplates: ruleTemplates,
 		setSchema: function ( schema ) {
 			activeSchema = schema;
 		},

@@ -9,6 +9,7 @@ namespace Beziworld\PaymentRules\Rest;
 
 use Beziworld\PaymentRules\Decisions;
 use Beziworld\PaymentRules\Engine\Context;
+use Beziworld\PaymentRules\Integration\ContextFactory;
 use Beziworld\PaymentRules\Integration\Gateways;
 use Beziworld\PaymentRules\Storage\Matrix;
 use Beziworld\PaymentRules\Storage\Rules;
@@ -317,10 +318,14 @@ final class Controller {
 		$quantity       = max( 1, absint( $basket['quantity'] ?? 1 ) );
 		$products       = array_filter( array_map( 'absint', (array) ( $basket['products'] ?? array() ) ) );
 
-		$items = array();
+		$items       = array();
+		$tax_classes = array();
 		foreach ( array_slice( $products, 0, 20 ) as $product_id ) {
 			$product = wc_get_product( $product_id );
 			if ( $product instanceof \WC_Product ) {
+				if ( $product->is_taxable() ) {
+					$tax_classes[] = (string) $product->get_tax_class();
+				}
 				$parent  = $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product;
 				$parent  = $parent instanceof \WC_Product ? $parent : $product;
 				$items[] = array(
@@ -342,30 +347,31 @@ final class Controller {
 
 		$context = new Context(
 			array(
-				'type'             => Context::TYPE_CART,
-				'shipping_rates'   => $needs_shipping ? array( '' !== $rate ? $rate : null ) : array(),
-				'needs_shipping'   => $needs_shipping,
-				'zone_ids'         => null !== $zone ? array( $zone ) : null,
-				'billing_country'  => Sanitizer::country( $basket['billing_country'] ?? '' ),
-				'shipping_country' => Sanitizer::country( $basket['shipping_country'] ?? '' ),
-				'amounts'          => array(
+				'type'               => Context::TYPE_CART,
+				'shipping_rates'     => $needs_shipping ? array( '' !== $rate ? $rate : null ) : array(),
+				'needs_shipping'     => $needs_shipping,
+				'zone_ids'           => null !== $zone ? array( $zone ) : null,
+				'billing_country'    => Sanitizer::country( $basket['billing_country'] ?? '' ),
+				'shipping_country'   => Sanitizer::country( $basket['shipping_country'] ?? '' ),
+				'amounts'            => array(
 					'subtotal'       => $total,
 					'contents_total' => $total,
 					'shipping_total' => $shipping,
 				),
-				'items'            => $items,
-				'weight'           => (float) Sanitizer::decimal( $basket['weight'] ?? '0' ),
-				'coupons'          => array_filter( array_map( 'wc_format_coupon_code', (array) ( $basket['coupons'] ?? array() ) ) ),
-				'logged_in'        => ! empty( $basket['logged_in'] ),
-				'roles'            => $roles,
-				'order_count'      => isset( $basket['order_count'] ) && '' !== $basket['order_count'] ? absint( $basket['order_count'] ) : null,
-				'chosen_gateway'   => '' !== $gateway ? $gateway : null,
-				'is_business'      => ! empty( $basket['is_business'] ),
-				'is_express'       => ! empty( $basket['is_express'] ),
-				'currency'         => Environment::base_currency(),
-				'language'         => Sanitizer::format_value( $basket['language'] ?? '', 'lower' ),
-				'now'              => Environment::now(),
-				'decimals'         => wc_get_price_decimals(),
+				'items'              => $items,
+				'weight'             => (float) Sanitizer::decimal( $basket['weight'] ?? '0' ),
+				'coupons'            => array_filter( array_map( 'wc_format_coupon_code', (array) ( $basket['coupons'] ?? array() ) ) ),
+				'logged_in'          => ! empty( $basket['logged_in'] ),
+				'roles'              => $roles,
+				'order_count'        => isset( $basket['order_count'] ) && '' !== $basket['order_count'] ? absint( $basket['order_count'] ) : null,
+				'chosen_gateway'     => '' !== $gateway ? $gateway : null,
+				'is_business'        => ! empty( $basket['is_business'] ),
+				'is_express'         => ! empty( $basket['is_express'] ),
+				'products_tax_class' => array() === $items ? '' : ContextFactory::dominant_tax_class( $tax_classes ),
+				'currency'           => Environment::base_currency(),
+				'language'           => Sanitizer::format_value( $basket['language'] ?? '', 'lower' ),
+				'now'                => Environment::now(),
+				'decimals'           => wc_get_price_decimals(),
 			)
 		);
 

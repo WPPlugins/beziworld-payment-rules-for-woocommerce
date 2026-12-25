@@ -7,7 +7,10 @@
 
 namespace Beziworld\PaymentRules\Integration;
 
+use Beziworld\PaymentRules\Decisions;
 use Beziworld\PaymentRules\Storage\Revision;
+use Beziworld\PaymentRules\Storage\Settings;
+use Beziworld\PaymentRules\Support\Request;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,6 +38,8 @@ final class Blocks {
 		}
 		add_action( 'woocommerce_blocks_checkout_block_registration', array( self::class, 'register_integration' ) );
 		add_action( 'woocommerce_blocks_cart_block_registration', array( self::class, 'register_integration' ) );
+		// Runs before WooCommerce adds the order of the gateways for the page, which keeps an order already set.
+		add_action( 'woocommerce_blocks_checkout_enqueue_data', array( self::class, 'sort_order' ), 5 );
 	}
 
 	/**
@@ -95,7 +100,7 @@ final class Blocks {
 	/**
 	 * Cart response data: gateways the rules allow for this cart.
 	 *
-	 * @return array{allowed: array<int, string>, revision: int}
+	 * @return array<string, mixed>
 	 */
 	public static function cart_data(): array {
 		$allowed = array();
@@ -106,7 +111,88 @@ final class Blocks {
 			'allowed'   => $allowed,
 			'revision'  => Revision::current(),
 			'fee_state' => FeeApplier::state(),
+			'notes'     => self::notes(),
 		);
+	}
+
+	/**
+	 * Texts of the rules for the payment step of the checkout block.
+	 *
+	 * The payment list of the block is built by the gateways and offers no way
+	 * to change a title, add a badge or keep an unavailable method, so the bridge
+	 * script shows these texts in a panel below the list.
+	 *
+	 * @return array{methods: array<int, array<string, string>>, heading: string, unavailable: array<int, array{id: string, title: string, notice: string}>}
+	 */
+	public static function notes(): array {
+		$notes  = array(
+			'methods'     => array(),
+			'heading'     => '',
+			'unavailable' => array(),
+		);
+		$result = Decisions::last_cart();
+		if ( null === $result || ! Settings::get( 'show_block_notes' ) || ! Request::is_checkout_context() ) {
+			return $notes;
+		}
+
+		$titles = (array) Decisions::without_rules( array( Gateways::class, 'enabled' ) );
+		foreach ( $result->allowed as $id ) {
+			$note = array(
+				'badge'       => (string) ( $result->badges[ $id ] ?? '' ),
+				'fee'         => Settings::get( 'show_fee_in_title' ) ? FeePreview::text( $id ) : '',
+				'title'       => (string) ( $result->titles[ $id ] ?? '' ),
+				'description' => (string) ( $result->descriptions[ $id ] ?? '' ),
+			);
+			if ( isset( $titles[ $id ] ) && '' !== implode( '', $note ) ) {
+				$notes['methods'][] = array_merge(
+					array(
+						'id'   => $id,
+						'name' => $titles[ $id ],
+					),
+					$note
+				);
+			}
+		}
+
+		$notes['unavailable'] = UnavailableMethods::methods( $result, true, (bool) Settings::get( 'show_unavailable' ) );
+		if ( array() !== $notes['unavailable'] ) {
+			$notes['heading'] = UnavailableMethods::heading();
+		}
+
+		/**
+		 * Filters the texts shown in the payment step of the checkout block.
+		 *
+		 * @param array<string, mixed>                  $notes  Keys: methods, heading, unavailable. All texts are plain text.
+		 * @param \Beziworld\PaymentRules\Engine\Result $result Evaluation result.
+		 */
+		return (array) apply_filters( 'bwpr_block_checkout_notes', $notes, $result );
+	}
+
+	/**
+	 * Passes the order of the payment methods to the checkout block.
+	 *
+	 * The block reads the order once, when the page opens.
+	 */
+	public static function sort_order(): void {
+		$class = 'Automattic\\WooCommerce\\Blocks\\Assets\\AssetDataRegistry';
+		if ( is_admin() || ! class_exists( $class ) || ! class_exists( 'Automattic\\WooCommerce\\Blocks\\Package' ) || ! WC()->payment_gateways() ) {
+			return;
+		}
+		WC()->payment_gateways()->get_available_payment_gateways();
+		$result = Decisions::last_cart();
+		if ( null === $result || array() === $result->positions ) {
+			return;
+		}
+		$enabled = array_map( 'strval', array_keys( Gateways::enabled() ) );
+		try {
+			$registry = \Automattic\WooCommerce\Blocks\Package::container()->get( $class );
+			if ( ! $registry->exists( 'paymentMethodSortOrder' ) ) {
+				$registry->add( 'paymentMethodSortOrder', array_values( array_unique( array_merge( $result->allowed, $enabled ) ) ) );
+			}
+		} catch ( \Throwable $e ) {
+			// The block keeps the order from the WooCommerce settings.
+			return;
+		}
 	}
 
 	/**
@@ -147,6 +233,12 @@ final class Blocks {
 			'fee_state' => array(
 				'description' => __( 'Payment fee in these totals: payment method and fee total.', 'beziworld-payment-rules-for-woocommerce' ),
 				'type'        => 'string',
+				'context'     => array( 'view', 'edit' ),
+				'readonly'    => true,
+			),
+			'notes'     => array(
+				'description' => __( 'Texts of the payment rules shown in the payment step: badges, fees, titles, descriptions and unavailable methods.', 'beziworld-payment-rules-for-woocommerce' ),
+				'type'        => 'object',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => true,
 			),

@@ -106,6 +106,20 @@ final class Request {
 	}
 
 	/**
+	 * Whether the current page renders the checkout block.
+	 *
+	 * The classic checkout endpoints and the order-pay page always use the
+	 * classic templates, even when the checkout page contains the block.
+	 */
+	public static function is_block_checkout_page(): bool {
+		if ( self::is_checkout_ajax() || wp_doing_ajax() || absint( get_query_var( 'order-pay' ) ) > 0 ) {
+			return false;
+		}
+		$page = (int) get_queried_object_id();
+		return has_block( 'woocommerce/checkout', $page > 0 ? $page : (int) wc_get_page_id( 'checkout' ) );
+	}
+
+	/**
 	 * Whether a Store API request was sent by the checkout block on the checkout page.
 	 */
 	public static function from_checkout_block(): bool {

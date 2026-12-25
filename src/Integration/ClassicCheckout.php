@@ -7,6 +7,8 @@
 
 namespace Beziworld\PaymentRules\Integration;
 
+use Beziworld\PaymentRules\Support\Request;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -32,7 +34,7 @@ final class ClassicCheckout {
 			return;
 		}
 		// The block checkout has its own bridge (assets/js/blocks-checkout.js).
-		if ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout', (int) wc_get_page_id( 'checkout' ) ) ) {
+		if ( Request::is_block_checkout_page() ) {
 			return;
 		}
 

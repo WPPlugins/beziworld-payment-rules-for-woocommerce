@@ -1,8 +1,8 @@
 # Beziworld - Payment Rules for WooCommerce: developer reference
 
 The plugin is built as a core that other plugins extend. Every decision goes
-through registries, filters and actions, so an add-on (including a future Pro
-edition) adds or replaces behaviour without copying code.
+through registries, filters and actions, so an add-on adds or replaces
+behaviour without copying code.
 
 ## How a decision is made
 
@@ -35,6 +35,8 @@ edition) adds or replaces behaviour without copying code.
 | `bwpr_allowed_gateways` | `array $ids, Result, Context` | Gateway ids shown to the customer, in display order. |
 | `bwpr_surcharge_policy_settings` | `array $settings` | Types, restricted types and caps of the surcharge restriction. |
 | `bwpr_business_fields` | `array $fields` | Checkout fields that hold a VAT number. |
+| `bwpr_is_valid_vat_number` | `bool $valid, string $value, string $country, string $field` | Accept or refuse the number that makes a customer a business. |
+| `bwpr_counted_order_statuses` | `array $statuses, int $user_id` | Order statuses counted as previous orders; every status except drafts by default. |
 | `bwpr_currency_rate` | `float $rate, string $base, string $active` | Rate from the store currency to the current currency. |
 | `bwpr_language` | `string $language` | Current language code. |
 | `bwpr_languages` | `array $languages` | Languages offered by the language condition. |
@@ -46,6 +48,7 @@ edition) adds or replaces behaviour without copying code.
 | `bwpr_locate_template` | `string $file, string $name` | Template file used for rendering. |
 | `bwpr_enqueue_frontend_styles` | `bool $enqueue` | Return false to drop the front-end stylesheet. |
 | `bwpr_payment_methods_list` | `array $methods` | Methods shown by the shortcode, block and Elementor widget. |
+| `bwpr_block_checkout_notes` | `array $notes, Result` | Texts shown below the payment methods of the checkout block: `methods`, `heading`, `unavailable`. |
 | `bwpr_blocks_payment_method_names` | `array $names` | Checkout block client names mapped to gateway ids. |
 | `bwpr_admin_schema` | `array $schema` | Choices sent to the admin screen. |
 | `bwpr_diagnostics` | `array $issues` | Configuration issues shown under Tools. |
@@ -155,6 +158,21 @@ update and Store API requests that carry the header `X-BWPR-Checkout: 1`
 never show a payment fee. A headless checkout that wants the fee in its cart
 totals sends the same header.
 
+On the checkout the response also carries `extensions.bwpr.notes`: `methods`
+(`id`, `name`, `badge`, `fee`, `title`, `description`) for the available payment
+methods that rules describe, and `unavailable` (`id`, `title`, `notice`) with a
+`heading` for the methods shown as unavailable. The plugin renders them below
+the list of payment methods, because WooCommerce Blocks has no public way to
+change the items of that list.
+
+## Fee tax
+
+A fee action stores `tax_mode`: `class` uses `tax_class`, `cart` follows the
+products the way WooCommerce taxes shipping (the standard class when any product
+uses it, otherwise the first class in the order of the tax settings; no tax
+without taxable products). Actions without the key behave as `class`. The fact
+behind it is `products_tax_class` in the context.
+
 ## WP-CLI
 
 `wp bwpr list`, `wp bwpr export [<file>]`, `wp bwpr import <file> [--yes]`,
@@ -165,7 +183,7 @@ totals sends the same header.
 
 | Template | Used by |
 |---|---|
-| `checkout/unavailable-methods.php` | Classic checkout, list of methods the rules removed. |
+| `checkout/unavailable-methods.php` | Classic checkout and order-pay page, list of methods that are not available. |
 | `payment-methods.php` | Shortcode, block and Elementor widget. |
 
 Copy a template to `yourtheme/beziworld-payment-rules/` to override it.

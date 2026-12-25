@@ -1,18 +1,18 @@
 === Beziworld - Payment Rules ===
 Contributors: beziworld
-Tags: woocommerce, payment methods, payment gateways, conditional payments, checkout fees
+Tags: payment methods, payment gateways, conditional payments, cash on delivery, checkout fees
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show, hide, limit, sort and price WooCommerce payment methods by shipping, country, cart, products and customer. Classic and block checkout.
+Hide, limit, sort and rename WooCommerce payment methods by cart, shipping or customer. Add fees and discounts. Classic and block checkout.
 
 == Description ==
 
-Beziworld - Payment Rules decides which payment methods a customer sees at checkout and what they cost. It works the same in the classic checkout, the checkout block, the order-pay page and the Store API.
+Beziworld - Payment Rules decides which payment methods a customer sees at checkout and what they cost. The same rules decide in the classic checkout, the checkout block, the order-pay page and the Store API, and the server refuses a payment method a rule does not allow.
 
 = Quick matrix =
 
@@ -33,29 +33,40 @@ Conditions:
 Actions:
 
 * Hide payment methods, or show only some of them.
-* Show a payment method as unavailable, with a reason the customer can read.
+* Show a payment method as unavailable, with a reason the customer can read, also on the order-pay page.
 * Allow a payment method only between a minimum and a maximum order amount.
-* Add a fee or a discount: fixed, percentage, per item or in tiers by order amount, with a minimum, a maximum, a tax class and amounts per currency.
+* Add a fee or a discount: fixed, percentage, per item or in tiers by order amount, with a minimum, a maximum and amounts per currency. Tax it with a class you choose or like the products in the cart.
 * Highlight a payment method with a badge, change its position, preselect it, or change its title and description.
+
+= What the checkout block shows =
+
+WooCommerce gives plugins no way to change the items in the payment list of the checkout block. The list keeps the original names, and everything else is shown in a panel right below it:
+
+* badges, new titles and descriptions of the available payment methods,
+* the fee or discount of every payment method, when you switch it on,
+* payment methods that are unavailable, with the reason.
+
+Hiding, limits, fees, position and the preselected payment method work in the block itself. The position is set when the page opens. In the classic checkout all texts appear in the payment list.
 
 = Built for real checkouts =
 
 * Fees are added only after the customer actually chooses a payment method, and express payment buttons never get a fee.
 * When the fee changed between the moment the customer saw the total and the moment they placed the order, the order is stopped with a message instead of being charged a different amount.
 * On the order-pay page only payment methods with the same fee as the order are offered, so a placed order is never repriced.
+* "Number of previous orders" never counts the order being placed, so a rule for the first order does not change its mind when the customer pays.
 * A fallback payment method keeps customers able to pay when the rules leave nothing.
 * Every decision can be written to the WooCommerce log.
 
 = Surcharge restriction for the EU =
 
-EU and Polish law do not allow a consumer surcharge for using a payment card, a bank transfer, BLIK or other common payment instruments. Assign a type to every payment method and the plugin will not charge consumers a fee for restricted types. Business customers, recognised by a VAT number, can still be charged, and discounts are always allowed. Payment methods without a type count as restricted until you classify them.
+EU and Polish law do not allow a consumer surcharge for most payment cards and for bank transfers in euro. The rules for other methods, such as BLIK, are less clear, so the plugin restricts them for consumers as a precaution. Assign a type to every payment method and the plugin will not charge consumers a fee for restricted types. Business customers, recognised by a correctly built VAT number (NIP check digit, EU number structure), can still be charged, and discounts are always allowed. Payment methods without a type count as restricted until you classify them.
 
 = Tools =
 
 * Simulator: describe an order and see which payment methods remain, which fees apply and which rule decided.
 * Diagnostics: finds rules that point to removed payment or shipping methods, fees that will not be charged and settings that leave customers without a way to pay.
 * Report: orders, revenue and fees per payment method.
-* Templates for common Polish store setups.
+* Ready-made rules: cash on delivery fees and free thresholds, cash on delivery for returning customers, products on backorder, heavy parcels, a bank transfer discount, bank transfer first for companies and more. Every one can be edited before you save it.
 * Import and export as JSON, from the screen, from WP-CLI or through GraphQL.
 
 = Display anywhere =
@@ -65,7 +76,7 @@ EU and Polish law do not allow a consumer surcharge for using a payment card, a 
 
 = For developers =
 
-Every part can be extended or replaced with WordPress filters and actions: condition types, action types, the evaluator, the context, the result, the surcharge policy, the templates, the REST routes and the admin screen (through wp.hooks). See the hooks reference in README.md.
+Every part can be extended or replaced with WordPress filters and actions: condition types, action types, the evaluator, the context, the result, the surcharge policy, the templates, the REST routes and the admin screen (through wp.hooks). See the hooks reference in docs/developers.md.
 
 = Integrations =
 
@@ -87,11 +98,19 @@ Documentation and support: https://beziworld.eu/projekty/payment-rules
 
 = Does it work with the checkout block? =
 
-Yes. The block receives the decision from the server with the cart, so the payment list, the fees and the totals always match what the classic checkout would show.
+Yes. The block receives the decision from the server with the cart, so the available payment methods, the fees and the totals match the classic checkout. Badges, changed titles and reasons appear in a panel below the payment list, because WooCommerce does not let plugins change the list itself. You can switch the panel off.
 
 = Can I charge a fee for card or bank transfer payments? =
 
 Not to consumers in the EU. The surcharge restriction is on by default and blocks such fees for consumers. You can classify your payment methods, set a maximum fee for allowed types or switch the restriction off if your store is outside the EU. This is not legal advice; check the rules that apply to your store.
+
+= How is a fee taxed? =
+
+You enter net amounts and choose a tax class for every fee, or "Same as the products in the cart". The second option follows the way WooCommerce taxes shipping: the standard rate when any product uses it, otherwise the first class from your tax settings. Rules saved before version 1.1.0 keep their tax class. Ask your accountant which option fits your store.
+
+= Which orders does "number of previous orders" count? =
+
+All orders of a logged in customer except the one being placed and abandoned drafts. Cancelled and failed orders count too; a developer can change the list with the `bwpr_counted_order_statuses` filter. Guests always have 0.
 
 = What happens if no payment method is left? =
 
@@ -124,6 +143,19 @@ Use the "Report a problem" form on the plugin page: https://beziworld.eu/projekt
 
 == Changelog ==
 
+= 1.1.0 =
+* New: the checkout block shows badges, changed titles and descriptions, fees and the reasons of unavailable payment methods in a panel below the payment list.
+* New: the position of payment methods works in the checkout block.
+* New: a fee can be taxed like the products in the cart. Existing rules keep their tax class.
+* New: six more ready-made rules, including a cash on delivery fee that falls with the order and cash on delivery for returning customers.
+* New: a tax number makes a customer a business only when it is correctly built. The check can be switched off.
+* Fix: a payment method shown as unavailable can no longer be used to pay on the order-pay page, and the page shows the reason.
+* Fix: "number of previous orders" counted the order being placed, so a payment method for the first order was refused when the customer paid.
+* Fix: the fee next to a payment method includes tax when the cart shows prices with tax.
+* Fix: a tiered discount without a label is called a discount, not a fee.
+* Fix: diagnostics report tiered fees blocked by the surcharge restriction.
+* Fix: the classic checkout works on any page with the shortcode, also when the main checkout page uses the block.
+
 = 1.0.2 =
 * Fix: the checkout block no longer stops responding with a "Maximum call stack size exceeded" error after an order is refused.
 
@@ -138,6 +170,9 @@ Use the "Report a problem" form on the plugin page: https://beziworld.eu/projekt
 * "About the author" tab with the author details and an optional way to support the development, linked from the Plugins screen.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Fixes unavailable payment methods on the order-pay page and rules for the first order. The checkout block now shows badges and reasons below the payment list.
 
 = 1.0.2 =
 The checkout block keeps working after a refused order.

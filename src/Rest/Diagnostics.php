@@ -60,7 +60,7 @@ final class Diagnostics {
 						/* translators: 1: rule name, 2: payment method id. */
 						$issues[] = self::issue( 'info', 'disabled_gateway', sprintf( __( 'Rule "%1$s" uses the payment method "%2$s", which is disabled in WooCommerce.', 'beziworld-payment-rules-for-woocommerce' ), $name, $gateway ), $id );
 					}
-					if ( 'fee' === ( $action['type'] ?? '' ) && (float) ( $action['amount'] ?? 0 ) > 0 && $restrict ) {
+					if ( 'fee' === ( $action['type'] ?? '' ) && $restrict && self::charges_fee( $action ) ) {
 						$type = $types[ $gateway ] ?? '';
 						if ( '' === $type || in_array( $type, $blocked, true ) ) {
 							/* translators: 1: rule name, 2: payment method id. */
@@ -116,6 +116,23 @@ final class Diagnostics {
 		 * @param array<int, array<string, string>> $issues Issues.
 		 */
 		return array_values( (array) apply_filters( 'bwpr_diagnostics', $issues ) );
+	}
+
+	/**
+	 * Whether a fee action can add a fee, and not only a discount.
+	 *
+	 * @param array<string, mixed> $action Fee action.
+	 */
+	private static function charges_fee( array $action ): bool {
+		if ( 'tiered' !== ( $action['mode'] ?? '' ) ) {
+			return (float) ( $action['amount'] ?? 0 ) > 0;
+		}
+		foreach ( (array) ( $action['tiers'] ?? array() ) as $tier ) {
+			if ( (float) ( $tier['amount'] ?? 0 ) > 0 ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

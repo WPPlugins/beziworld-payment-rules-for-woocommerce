@@ -82,6 +82,15 @@ final class Context {
 	public $items = array();
 
 	/**
+	 * Tax class shared by the products, used by fees taxed like the products.
+	 *
+	 * An empty string is the standard class; null means no product is taxable.
+	 *
+	 * @var string|null
+	 */
+	public $products_tax_class = '';
+
+	/**
 	 * Total weight of the items, in the store weight unit.
 	 *
 	 * @var float
@@ -110,7 +119,9 @@ final class Context {
 	public $roles = array();
 
 	/**
-	 * Number of earlier paid orders of the customer, or null when not loaded.
+	 * Number of earlier orders of the customer, or null when not loaded.
+	 *
+	 * The order being placed or paid is never included.
 	 *
 	 * @var int|null
 	 */
@@ -206,6 +217,9 @@ final class Context {
 		$this->roles            = isset( $data['roles'] ) ? array_values( array_map( 'strval', (array) $data['roles'] ) ) : array();
 		$this->order_count      = isset( $data['order_count'] ) ? (int) $data['order_count'] : null;
 		$this->total_spent      = isset( $data['total_spent'] ) ? (float) $data['total_spent'] : null;
+		// A missing fact means the standard class; an explicit null means nothing is taxable.
+		$this->products_tax_class = array_key_exists( 'products_tax_class', $data ) && ( null === $data['products_tax_class'] || is_string( $data['products_tax_class'] ) ) ? $data['products_tax_class'] : '';
+
 		$this->currency         = isset( $data['currency'] ) ? strtoupper( (string) $data['currency'] ) : '';
 		$this->currency_rate    = isset( $data['currency_rate'] ) && (float) $data['currency_rate'] > 0 ? (float) $data['currency_rate'] : 1.0;
 		$this->language         = isset( $data['language'] ) && '' !== (string) $data['language'] ? strtolower( (string) $data['language'] ) : null;

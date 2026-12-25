@@ -8,7 +8,6 @@
 namespace Beziworld\PaymentRules\Integration;
 
 use Beziworld\PaymentRules\Decisions;
-use Beziworld\PaymentRules\Engine\Context;
 use Beziworld\PaymentRules\Storage\Settings;
 use Beziworld\PaymentRules\Support\Request;
 
@@ -24,39 +23,19 @@ defined( 'ABSPATH' ) || exit;
 final class Presentation {
 
 	/**
-	 * Cart context of this request, memoised for the fee hints.
-	 *
-	 * @var Context|null|false False until it is built.
-	 */
-	private static $context = false;
-
-	/**
-	 * Gateways WooCommerce offers before the rules, memoised for the fee hints.
-	 *
-	 * @var array<int, string>|null
-	 */
-	private static $available = null;
-
-	/**
 	 * Registers the hooks.
 	 */
 	public static function register(): void {
 		add_filter( 'woocommerce_gateway_title', array( self::class, 'title' ), 20, 2 );
 		add_filter( 'woocommerce_gateway_description', array( self::class, 'description' ), 20, 2 );
 		add_action( 'woocommerce_review_order_before_submit', array( self::class, 'state' ), 6 );
-		add_action( 'woocommerce_after_calculate_totals', array( self::class, 'forget' ) );
-	}
-
-	/**
-	 * Forgets the memoised context after the totals changed.
-	 */
-	public static function forget(): void {
-		self::$context   = false;
-		self::$available = null;
 	}
 
 	/**
 	 * Whether the classic checkout payment list is being rendered.
+	 *
+	 * The order-pay page is not included: the order already carries its fee, and
+	 * WooCommerce copies the gateway title into the order when it is paid.
 	 */
 	public static function is_classic_display(): bool {
 		if ( Decisions::bypassed() || Decisions::busy() ) {
@@ -71,7 +50,11 @@ final class Presentation {
 		if ( 'checkout' === get_query_var( 'wc-ajax' ) ) {
 			return false;
 		}
-		return ! is_wc_endpoint_url( 'order-received' );
+		if ( is_wc_endpoint_url( 'order-received' ) || is_wc_endpoint_url( 'order-pay' ) ) {
+			return false;
+		}
+		// The checkout block reads gateway titles as plain text and has its own notes.
+		return ! Request::is_block_checkout_page();
 	}
 
 	/**
@@ -95,7 +78,7 @@ final class Presentation {
 			$title = esc_html( $result->titles[ $id ] );
 		}
 		if ( Settings::get( 'show_fee_in_title' ) ) {
-			$fee = self::fee_preview( $id );
+			$fee = FeePreview::amount( $id );
 			if ( 0.0 !== $fee ) {
 				$title .= ' <span class="bwpr-fee-hint">(' . ( $fee > 0 ? '+' : '' ) . wp_kses_post( wc_price( $fee ) ) . ')</span>';
 			}
@@ -135,23 +118,5 @@ final class Presentation {
 			'<div class="bwpr-state" hidden data-disabled="%s"></div>',
 			esc_attr( (string) wp_json_encode( (object) $disabled ) )
 		);
-	}
-
-	/**
-	 * Fee the customer would pay with a gateway, for the title hint.
-	 *
-	 * @param string $id Gateway id.
-	 */
-	private static function fee_preview( string $id ): float {
-		if ( false === self::$context ) {
-			self::$context   = ContextFactory::from_cart();
-			self::$available = Gateways::raw_available_ids();
-		}
-		if ( ! self::$context instanceof Context ) {
-			return 0.0;
-		}
-		$context                 = clone self::$context;
-		$context->chosen_gateway = $id;
-		return Decisions::evaluate( $context, (array) self::$available, false )->fee_total( wc_get_price_decimals() );
 	}
 }

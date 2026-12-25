@@ -48,7 +48,7 @@ final class Evaluator implements EvaluatorInterface {
 	);
 
 	/**
-	 * Settings: fallback_gateway, fallback_overrides_deny.
+	 * Settings: fallback_gateway, fallback_overrides_deny, fee_label, discount_label.
 	 *
 	 * @var array<string, mixed>
 	 */
@@ -157,7 +157,7 @@ final class Evaluator implements EvaluatorInterface {
 			return 0.0;
 		}
 		$sign  = $configured < 0 ? -1.0 : 1.0;
-		$taxed = $sign < 0 || ! empty( $action['taxable'] );
+		$taxed = $sign < 0 || self::fee_tax( $action, $context )['taxable'];
 
 		if ( $percent ) {
 			if ( $taxed ) {
@@ -493,13 +493,14 @@ final class Evaluator implements EvaluatorInterface {
 			if ( $amount > 0 ) {
 				$charged += $amount;
 			}
+			$tax             = self::fee_tax( $action, $context );
 			$result->fees[]  = array(
 				'id'        => 'bwpr-' . self::key( (string) $rule['id'] ) . '-' . (int) $index,
 				'rule'      => (string) $rule['id'],
-				'label'     => isset( $action['label'] ) ? (string) $action['label'] : '',
+				'label'     => $this->fee_label( $action, $amount ),
 				'amount'    => $amount,
-				'taxable'   => ! empty( $action['taxable'] ),
-				'tax_class' => isset( $action['tax_class'] ) ? (string) $action['tax_class'] : '',
+				'taxable'   => $tax['taxable'],
+				'tax_class' => $tax['tax_class'],
 				'gateway'   => $gateway,
 			);
 			$result->trace[] = array(
@@ -509,6 +510,52 @@ final class Evaluator implements EvaluatorInterface {
 				'amount'  => $amount,
 			);
 		}
+	}
+
+	/**
+	 * Whether a fee is taxed, and with which tax class.
+	 *
+	 * With the "cart" tax mode the fee follows the products. When none of them
+	 * is taxable, the fee is not taxed either.
+	 *
+	 * @param array<string, mixed> $action  Fee action.
+	 * @param Context              $context Context.
+	 * @return array{taxable: bool, tax_class: string}
+	 */
+	private static function fee_tax( array $action, Context $context ): array {
+		$taxable = ! empty( $action['taxable'] );
+		if ( 'cart' === ( $action['tax_mode'] ?? 'class' ) ) {
+			return array(
+				'taxable'   => $taxable && null !== $context->products_tax_class,
+				'tax_class' => (string) $context->products_tax_class,
+			);
+		}
+		return array(
+			'taxable'   => $taxable,
+			'tax_class' => isset( $action['tax_class'] ) ? (string) $action['tax_class'] : '',
+		);
+	}
+
+	/**
+	 * Label of a fee line.
+	 *
+	 * The tiers of one action may mix fees and discounts, so without a label
+	 * chosen by the merchant the text follows the sign of the amount.
+	 *
+	 * @param array<string, mixed> $action Fee action.
+	 * @param float                $amount Amount charged.
+	 */
+	private function fee_label( array $action, float $amount ): string {
+		$label    = isset( $action['label'] ) ? (string) $action['label'] : '';
+		$defaults = array(
+			(string) ( $this->settings['fee_label'] ?? 'Payment fee' ),
+			(string) ( $this->settings['discount_label'] ?? 'Payment discount' ),
+		);
+		$tiered   = 'tiered' === ( $action['mode'] ?? '' );
+		if ( '' === $label || ( $tiered && in_array( $label, array_merge( $defaults, array( 'Payment fee', 'Payment discount' ) ), true ) ) ) {
+			return $defaults[ $amount < 0 ? 1 : 0 ];
+		}
+		return $label;
 	}
 
 	/**

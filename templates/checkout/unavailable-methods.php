@@ -2,14 +2,15 @@
 /**
  * Payment methods that are not available for this order.
  *
- * Shown in the classic checkout below the payment methods when
- * "Show unavailable payment methods" is switched on.
+ * Shown below the payment methods of the classic checkout when "Show unavailable
+ * payment methods" is switched on, and on the order-pay page also for payment
+ * methods a rule shows as unavailable.
  *
  * Override this template by copying it to
  * yourtheme/beziworld-payment-rules/checkout/unavailable-methods.php.
  *
  * @package Beziworld\PaymentRules
- * @version 1.0.0
+ * @version 1.1.0
  *
  * @var array{title: string, methods: array<int, array{id: string, title: string, notice: string}>} $args
  */

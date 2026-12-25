@@ -7,12 +7,13 @@
 
 namespace Beziworld\PaymentRules\Integration;
 
+use Beziworld\PaymentRules\Compliance\VatNumber;
 use Beziworld\PaymentRules\Storage\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A customer counts as a business only when a configured VAT or tax number field is filled.
+ * A customer counts as a business only when a configured field holds a VAT or tax number.
  *
  * A company name alone is not enough: a consumer who types anything into
  * that field must not start paying surcharges. When the signal is missing
@@ -28,12 +29,41 @@ final class Business {
 	 * @param array<string, mixed> $fields Field name => value.
 	 */
 	public static function from_fields( array $fields ): bool {
+		$country = isset( $fields['billing_country'] ) && is_string( $fields['billing_country'] ) ? $fields['billing_country'] : '';
 		foreach ( self::field_names() as $name ) {
-			if ( isset( $fields[ $name ] ) && is_scalar( $fields[ $name ] ) && '' !== trim( (string) $fields[ $name ] ) ) {
+			if ( isset( $fields[ $name ] ) && is_scalar( $fields[ $name ] ) && self::is_valid( (string) $fields[ $name ], $country, $name ) ) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Whether the value of a VAT field identifies a business.
+	 *
+	 * @param string $value   Value of the field.
+	 * @param string $country Billing country, empty when unknown.
+	 * @param string $field   Field name.
+	 */
+	public static function is_valid( string $value, string $country, string $field = '' ): bool {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return false;
+		}
+		$valid = ! Settings::get( 'validate_vat' ) || VatNumber::is_plausible( $value, $country );
+
+		/**
+		 * Filters whether a VAT or tax number identifies a business customer.
+		 *
+		 * The built-in check covers the format only. Return false for a number
+		 * that a register such as VIES does not confirm.
+		 *
+		 * @param bool   $valid   Result of the format check.
+		 * @param string $value   Value of the field.
+		 * @param string $country Billing country code, empty when unknown.
+		 * @param string $field   Field name.
+		 */
+		return (bool) apply_filters( 'bwpr_is_valid_vat_number', $valid, $value, $country, $field );
 	}
 
 	/**
@@ -54,8 +84,9 @@ final class Business {
 	 * @param \WC_Data $object Customer or order.
 	 */
 	public static function from_object( \WC_Data $object ): bool {
+		$country = is_callable( array( $object, 'get_billing_country' ) ) ? (string) $object->get_billing_country() : '';
 		foreach ( self::field_names() as $name ) {
-			if ( '' !== self::read( $object, $name ) ) {
+			if ( self::is_valid( self::read( $object, $name ), $country, $name ) ) {
 				return true;
 			}
 		}
@@ -65,7 +96,7 @@ final class Business {
 	/**
 	 * Remembers the decision taken from the classic checkout form.
 	 *
-	 * @param bool $is_business Whether a VAT field was filled.
+	 * @param bool $is_business Whether a VAT field holds a valid number.
 	 */
 	public static function remember( bool $is_business ): void {
 		if ( WC()->session ) {

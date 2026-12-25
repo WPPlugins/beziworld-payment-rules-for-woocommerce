@@ -2,60 +2,60 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beziworld - Payment Rules 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-payment-rules\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T09:48:28+02:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: beziworld-payment-rules\n"
+"POT-Creation-Date: 2026-12-25T20:42:59+01:00\n"
+"Project-Id-Version: Beziworld - Payment Rules 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-payment-rules-for-woocommerce\n"
+"X-Domain: beziworld-payment-rules-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: beziworld-payment-rules-for-woocommerce.php
+#: beziworld-payment-rules-for-woocommerce.php:3
 msgid "Beziworld - Payment Rules"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: beziworld-payment-rules-for-woocommerce.php
+#: beziworld-payment-rules-for-woocommerce.php:4
 msgid "https://beziworld.eu/projekty/payment-rules"
 msgstr ""
 
 #. Description of the plugin
-#: beziworld-payment-rules-for-woocommerce.php
+#: beziworld-payment-rules-for-woocommerce.php:5
 msgid "Conditional payment methods for WooCommerce: show, hide, limit, sort and add fees or discounts by shipping, country, cart, products and customer. Classic and block checkout."
 msgstr ""
 
 #. Author of the plugin
-#: beziworld-payment-rules-for-woocommerce.php
+#: beziworld-payment-rules-for-woocommerce.php:10
 msgid "Beziworld"
 msgstr ""
 
 #. Author URI of the plugin
-#: beziworld-payment-rules-for-woocommerce.php
+#: beziworld-payment-rules-for-woocommerce.php:11
 msgid "https://beziworld.eu/"
 msgstr ""
 
 #: src/Admin/AdminPage.php:69
-#: assets/admin/app.js:3777
-#: assets/admin/app.js:4053
+#: assets/admin/app.js:3928
+#: assets/admin/app.js:4204
 msgid "About the author"
 msgstr ""
 
 #: src/Admin/AdminPage.php:96
 #: src/Admin/AdminPage.php:97
 #: src/Admin/AdminPage.php:173
-#: assets/admin/app.js:4085
+#: assets/admin/app.js:4236
 msgid "Payment rules"
 msgstr ""
 
 #: src/Admin/AdminPage.php:120
 #: src/Front/Elementor/PaymentMethodsWidget.php:66
-#: assets/admin/app.js:2917
-#: assets/admin/app.js:4049
+#: assets/admin/app.js:3056
+#: assets/admin/app.js:4200
 #: blocks/payment-methods/editor.js:32
 msgid "Settings"
 msgstr ""
@@ -66,7 +66,7 @@ msgid "You are not allowed to manage payment rules."
 msgstr ""
 
 #: src/Admin/AdminPage.php:174
-#: assets/admin/app.js:4110
+#: assets/admin/app.js:4261
 msgid "Loading payment rules..."
 msgstr ""
 
@@ -74,11 +74,23 @@ msgstr ""
 msgid "Payment rules need JavaScript to be enabled in your browser."
 msgstr ""
 
+#: src/Decisions.php:135
+#: src/Storage/Sanitizer.php:282
+#: assets/admin/app.js:2051
+msgid "Payment fee"
+msgstr ""
+
+#: src/Decisions.php:136
+#: src/Storage/Sanitizer.php:281
+#: assets/admin/app.js:2051
+msgid "Payment discount"
+msgstr ""
+
 #: src/Front/Elementor/PaymentMethodsWidget.php:32
 #: src/Front/Elementor/PaymentMethodsWidget.php:73
 #: src/Front/PaymentMethodsList.php:42
-#: assets/admin/app.js:2110
-#: assets/admin/app.js:2112
+#: assets/admin/app.js:2227
+#: assets/admin/app.js:2229
 #: blocks/payment-methods/editor.js:36
 msgid "Payment methods"
 msgstr ""
@@ -103,20 +115,28 @@ msgstr ""
 msgid "Show icons"
 msgstr ""
 
-#: src/Integration/Blocks.php:120
+#: src/Integration/Blocks.php:206
 msgid "Payment fee the customer was shown: payment method and fee total."
 msgstr ""
 
-#: src/Integration/Blocks.php:135
+#: src/Integration/Blocks.php:221
 msgid "Payment methods allowed by the payment rules for this cart."
 msgstr ""
 
-#: src/Integration/Blocks.php:142
+#: src/Integration/Blocks.php:228
 msgid "Revision of the payment rules configuration."
 msgstr ""
 
-#: src/Integration/Blocks.php:148
+#: src/Integration/Blocks.php:234
 msgid "Payment fee in these totals: payment method and fee total."
+msgstr ""
+
+#: src/Integration/Blocks.php:240
+msgid "Texts of the payment rules shown in the payment step: badges, fees, titles, descriptions and unavailable methods."
+msgstr ""
+
+#: src/Integration/BlocksIntegration.php:105
+msgid "About the payment methods"
 msgstr ""
 
 #: src/Integration/GraphQL.php:43
@@ -175,27 +195,27 @@ msgstr ""
 msgid "The payment fee for your order has changed. Please review the order total and place the order again."
 msgstr ""
 
-#: src/Integration/UnavailableMethods.php:62
+#: src/Integration/UnavailableMethods.php:92
 #: templates/payment-methods.php:34
-#: assets/admin/app.js:2997
+#: assets/admin/app.js:3136
 msgid "Not available for this order"
 msgstr ""
 
-#: src/Plugin.php:93
+#: src/Plugin.php:97
 msgid "Beziworld - Payment Rules for WooCommerce needs WooCommerce to be installed and active."
 msgstr ""
 
-#: src/Rest/Controller.php:428
+#: src/Rest/Controller.php:434
 msgid "This file is not a Beziworld Payment Rules export."
 msgstr ""
 
-#: src/Rest/Controller.php:472
+#: src/Rest/Controller.php:478
 msgid "Two rules have the same id."
 msgstr ""
 
-#: src/Rest/Controller.php:495
-#: assets/admin/app.js:961
-#: assets/admin/app.js:4046
+#: src/Rest/Controller.php:501
+#: assets/admin/app.js:981
+#: assets/admin/app.js:4197
 msgid "Quick matrix"
 msgstr ""
 
@@ -280,9 +300,9 @@ msgid "The rules were changed in another window. Reload the page and apply your 
 msgstr ""
 
 #: src/Storage/Sanitizer.php:61
-#: assets/admin/app.js:2425
-#: assets/admin/app.js:2544
-#: assets/admin/app.js:2588
+#: assets/admin/app.js:2548
+#: assets/admin/app.js:2667
+#: assets/admin/app.js:2711
 msgid "Untitled rule"
 msgstr ""
 
@@ -311,7 +331,7 @@ msgid "The minimum of an amount limit is higher than its maximum."
 msgstr ""
 
 #: src/Storage/Sanitizer.php:239
-#: assets/admin/app.js:1102
+#: assets/admin/app.js:1123
 msgid "Recommended"
 msgstr ""
 
@@ -319,21 +339,12 @@ msgstr ""
 msgid "A rename action needs a title or a description."
 msgstr ""
 
-#: src/Storage/Sanitizer.php:270
+#: src/Storage/Sanitizer.php:271
 msgid "A tiered fee needs at least one tier."
 msgstr ""
 
-#: src/Storage/Sanitizer.php:274
+#: src/Storage/Sanitizer.php:275
 msgid "A fee or discount needs a non-zero amount."
-msgstr ""
-
-#: src/Storage/Sanitizer.php:279
-msgid "Payment discount"
-msgstr ""
-
-#: src/Storage/Sanitizer.php:280
-#: assets/admin/app.js:1948
-msgid "Payment fee"
 msgstr ""
 
 #: assets/admin/app.js:62
@@ -341,23 +352,23 @@ msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: assets/admin/app.js:154
-#: assets/admin/app.js:858
-#: assets/admin/app.js:3265
+#: assets/admin/app.js:878
+#: assets/admin/app.js:3416
 msgid "Shipping"
 msgstr ""
 
 #: assets/admin/app.js:155
-#: assets/admin/app.js:3275
+#: assets/admin/app.js:3426
 msgid "Cart"
 msgstr ""
 
 #: assets/admin/app.js:156
-#: assets/admin/app.js:3286
+#: assets/admin/app.js:3437
 msgid "Products"
 msgstr ""
 
 #: assets/admin/app.js:157
-#: assets/admin/app.js:3346
+#: assets/admin/app.js:3497
 msgid "Customer"
 msgstr ""
 
@@ -366,28 +377,28 @@ msgid "Store"
 msgstr ""
 
 #: assets/admin/app.js:164
-#: assets/admin/app.js:983
-#: assets/admin/app.js:3259
+#: assets/admin/app.js:1003
+#: assets/admin/app.js:3410
 msgid "Shipping method"
 msgstr ""
 
 #: assets/admin/app.js:165
-#: assets/admin/app.js:3260
+#: assets/admin/app.js:3411
 msgid "Shipping zone"
 msgstr ""
 
 #: assets/admin/app.js:166
-#: assets/admin/app.js:3257
+#: assets/admin/app.js:3408
 msgid "Billing country"
 msgstr ""
 
 #: assets/admin/app.js:167
-#: assets/admin/app.js:3258
+#: assets/admin/app.js:3409
 msgid "Shipping country"
 msgstr ""
 
 #: assets/admin/app.js:168
-#: assets/admin/app.js:3268
+#: assets/admin/app.js:3419
 msgid "Order needs shipping"
 msgstr ""
 
@@ -436,13 +447,13 @@ msgid "Customer is logged in"
 msgstr ""
 
 #: assets/admin/app.js:180
-#: assets/admin/app.js:3333
-#: assets/admin/app.js:3335
+#: assets/admin/app.js:3484
+#: assets/admin/app.js:3486
 msgid "Customer role"
 msgstr ""
 
 #: assets/admin/app.js:181
-#: assets/admin/app.js:3322
+#: assets/admin/app.js:3473
 msgid "Previous orders"
 msgstr ""
 
@@ -459,7 +470,7 @@ msgid "Currency"
 msgstr ""
 
 #: assets/admin/app.js:185
-#: assets/admin/app.js:3326
+#: assets/admin/app.js:3477
 msgid "Language"
 msgstr ""
 
@@ -661,7 +672,7 @@ msgid "Digital wallet"
 msgstr ""
 
 #: assets/admin/app.js:247
-#: assets/admin/app.js:1623
+#: assets/admin/app.js:1726
 msgid "Other"
 msgstr ""
 
@@ -757,1353 +768,1486 @@ msgstr ""
 msgid "%1$s is %2$s"
 msgstr ""
 
-#: assets/admin/app.js:444
+#: assets/admin/app.js:464
 msgid "tiered"
 msgstr ""
 
 #. translators: %s: amount.
-#: assets/admin/app.js:451
+#: assets/admin/app.js:471
 #, js-format
 msgid "%s per item"
 msgstr ""
 
-#: assets/admin/app.js:463
+#: assets/admin/app.js:483
 msgctxt "action without payment methods"
 msgid "hide"
 msgstr ""
 
-#: assets/admin/app.js:464
+#: assets/admin/app.js:484
 msgctxt "action without payment methods"
 msgid "show only"
 msgstr ""
 
-#: assets/admin/app.js:465
+#: assets/admin/app.js:485
 msgctxt "action without payment methods"
 msgid "show as unavailable"
 msgstr ""
 
-#: assets/admin/app.js:466
+#: assets/admin/app.js:486
 msgctxt "action without payment methods"
 msgid "amount limit"
 msgstr ""
 
-#: assets/admin/app.js:467
+#: assets/admin/app.js:487
 msgctxt "action without payment methods"
 msgid "discount"
 msgstr ""
 
-#: assets/admin/app.js:467
+#: assets/admin/app.js:487
 msgctxt "action without payment methods"
 msgid "fee"
 msgstr ""
 
-#: assets/admin/app.js:468
+#: assets/admin/app.js:488
 msgctxt "action without payment methods"
 msgid "badge"
 msgstr ""
 
-#: assets/admin/app.js:469
+#: assets/admin/app.js:489
 msgctxt "action without payment methods"
 msgid "order"
 msgstr ""
 
-#: assets/admin/app.js:470
+#: assets/admin/app.js:490
 msgctxt "action without payment methods"
 msgid "preselect"
 msgstr ""
 
-#: assets/admin/app.js:471
+#: assets/admin/app.js:491
 msgctxt "action without payment methods"
 msgid "text change"
 msgstr ""
 
 #. translators: %s: action name.
-#: assets/admin/app.js:474
+#: assets/admin/app.js:494
 #, js-format
 msgid "%s (no payment methods selected)"
 msgstr ""
 
 #. translators: %s: list of payment methods.
-#: assets/admin/app.js:484
+#: assets/admin/app.js:504
 #, js-format
 msgid "hide %s"
 msgstr ""
 
 #. translators: %s: list of payment methods.
-#: assets/admin/app.js:487
+#: assets/admin/app.js:507
 #, js-format
 msgid "show only %s"
 msgstr ""
 
 #. translators: %s: list of payment methods.
-#: assets/admin/app.js:490
+#: assets/admin/app.js:510
 #, js-format
 msgid "show %s as unavailable"
 msgstr ""
 
 #. translators: 1: list of payment methods, 2: minimum amount, 3: maximum amount.
-#: assets/admin/app.js:494
+#: assets/admin/app.js:514
 #, js-format
 msgid "allow %1$s from %2$s to %3$s"
 msgstr ""
 
 #. translators: 1: amount, 2: list of payment methods.
-#: assets/admin/app.js:501
+#: assets/admin/app.js:521
 #, js-format
 msgid "discount %1$s for %2$s"
 msgstr ""
 
 #. translators: 1: amount, 2: list of payment methods.
-#: assets/admin/app.js:502
+#: assets/admin/app.js:522
 #, js-format
 msgid "fee %1$s for %2$s"
 msgstr ""
 
 #. translators: 1: badge text, 2: list of payment methods.
-#: assets/admin/app.js:505
+#: assets/admin/app.js:525
 #, js-format
 msgid "badge \"%1$s\" on %2$s"
 msgstr ""
 
 #. translators: 1: list of payment methods, 2: position number.
-#: assets/admin/app.js:508
+#: assets/admin/app.js:528
 #, js-format
 msgid "move %1$s to position %2$d"
 msgstr ""
 
 #. translators: %s: list of payment methods.
-#: assets/admin/app.js:511
+#: assets/admin/app.js:531
 #, js-format
 msgid "preselect %s"
 msgstr ""
 
 #. translators: %s: list of payment methods.
-#: assets/admin/app.js:514
+#: assets/admin/app.js:534
 #, js-format
 msgid "change the text of %s"
 msgstr ""
 
-#: assets/admin/app.js:528
+#: assets/admin/app.js:548
 msgid "no action"
 msgstr ""
 
 #. translators: %s: actions.
-#: assets/admin/app.js:531
+#: assets/admin/app.js:551
 #, js-format
 msgid "Always: %s."
 msgstr ""
 
-#: assets/admin/app.js:540
+#: assets/admin/app.js:560
 msgid "and"
 msgstr ""
 
-#: assets/admin/app.js:542
-#: assets/admin/app.js:2220
+#: assets/admin/app.js:562
+#: assets/admin/app.js:2343
 msgid "or"
 msgstr ""
 
 #. translators: 1: conditions, 2: actions.
-#: assets/admin/app.js:545
+#: assets/admin/app.js:565
 #, js-format
 msgid "When %1$s: %2$s."
 msgstr ""
 
-#: assets/admin/app.js:647
+#: assets/admin/app.js:667
 msgid "Unsaved changes"
 msgstr ""
 
-#: assets/admin/app.js:647
+#: assets/admin/app.js:667
 msgid "All changes saved"
 msgstr ""
 
-#: assets/admin/app.js:657
+#: assets/admin/app.js:677
 msgid "Saving..."
 msgstr ""
 
-#: assets/admin/app.js:754
-#: assets/admin/app.js:755
+#: assets/admin/app.js:774
+#: assets/admin/app.js:775
 msgid "Search"
 msgstr ""
 
-#: assets/admin/app.js:781
+#: assets/admin/app.js:801
 msgid "Nothing to choose from yet."
 msgstr ""
 
-#: assets/admin/app.js:810
+#: assets/admin/app.js:830
 msgid "Dismiss"
 msgstr ""
 
-#: assets/admin/app.js:828
+#: assets/admin/app.js:848
 msgid "Discounts"
 msgstr ""
 
-#: assets/admin/app.js:836
+#: assets/admin/app.js:856
 msgid "After coupons"
 msgstr ""
 
-#: assets/admin/app.js:837
+#: assets/admin/app.js:857
 msgid "Before coupons"
 msgstr ""
 
-#: assets/admin/app.js:843
-#: assets/admin/app.js:1971
+#: assets/admin/app.js:863
+#: assets/admin/app.js:2084
 msgid "Tax"
 msgstr ""
 
-#: assets/admin/app.js:851
+#: assets/admin/app.js:871
 msgid "Including tax"
 msgstr ""
 
-#: assets/admin/app.js:852
+#: assets/admin/app.js:872
 msgid "Excluding tax"
 msgstr ""
 
-#: assets/admin/app.js:866
+#: assets/admin/app.js:886
 msgid "Without shipping"
 msgstr ""
 
-#: assets/admin/app.js:867
+#: assets/admin/app.js:887
 msgid "With shipping"
 msgstr ""
 
-#: assets/admin/app.js:929
+#: assets/admin/app.js:949
 msgid "Quick matrix saved."
 msgstr ""
 
-#: assets/admin/app.js:946
+#: assets/admin/app.js:966
 msgid "Nothing to configure yet"
 msgstr ""
 
-#: assets/admin/app.js:947
+#: assets/admin/app.js:967
 msgid "Enable at least one payment method and one shipping method in WooCommerce to use the quick matrix."
 msgstr ""
 
-#: assets/admin/app.js:962
+#: assets/admin/app.js:982
 msgid "Which payment methods go with which shipping method"
 msgstr ""
 
-#: assets/admin/app.js:966
+#: assets/admin/app.js:986
 msgid "Switch a payment method off to hide it for that shipping method. A row for a method type covers all its instances in every zone. New payment methods stay visible until you switch them off."
 msgstr ""
 
-#: assets/admin/app.js:969
+#: assets/admin/app.js:989
 msgid "Save matrix"
 msgstr ""
 
-#: assets/admin/app.js:1001
+#: assets/admin/app.js:1021
 msgid "all instances"
 msgstr ""
 
 #. translators: 1: payment method, 2: shipping method.
-#: assets/admin/app.js:1013
+#: assets/admin/app.js:1033
 #, js-format
 msgid "Show %1$s with %2$s"
 msgstr ""
 
-#: assets/admin/app.js:1143
+#: assets/admin/app.js:1164
 msgid "Cash on delivery only at home"
 msgstr ""
 
-#: assets/admin/app.js:1144
+#: assets/admin/app.js:1165
 msgid "Hides cash on delivery when the parcel goes abroad."
 msgstr ""
 
-#: assets/admin/app.js:1147
+#: assets/admin/app.js:1168
 msgid "No cash on delivery abroad"
 msgstr ""
 
-#: assets/admin/app.js:1149
+#: assets/admin/app.js:1170
 msgid "Cash on delivery is available for domestic shipping only."
 msgstr ""
 
-#: assets/admin/app.js:1154
+#: assets/admin/app.js:1175
 msgid "Cash on delivery up to an amount"
 msgstr ""
 
-#: assets/admin/app.js:1155
+#: assets/admin/app.js:1176
 msgid "Allows cash on delivery for orders up to 1000."
 msgstr ""
 
-#: assets/admin/app.js:1158
+#: assets/admin/app.js:1179
 msgid "Cash on delivery up to 1000"
 msgstr ""
 
-#: assets/admin/app.js:1160
+#: assets/admin/app.js:1181
 msgid "Cash on delivery is available for orders up to 1000."
 msgstr ""
 
-#: assets/admin/app.js:1165
-#: assets/admin/app.js:1169
-#: assets/admin/app.js:1171
+#: assets/admin/app.js:1186
+#: assets/admin/app.js:1190
+#: assets/admin/app.js:1192
+#: assets/admin/app.js:1275
 msgid "Cash on delivery fee"
 msgstr ""
 
-#: assets/admin/app.js:1166
-msgid "Adds a fixed fee of 5 for cash on delivery."
+#: assets/admin/app.js:1187
+msgid "Adds a fixed fee of 5 for cash on delivery, taxed like the products."
 msgstr ""
 
-#: assets/admin/app.js:1176
+#: assets/admin/app.js:1197
 msgid "Discount for bank transfer"
 msgstr ""
 
-#: assets/admin/app.js:1177
+#: assets/admin/app.js:1198
 msgid "Gives 2% off the products when paying by bank transfer."
 msgstr ""
 
-#: assets/admin/app.js:1180
-#: assets/admin/app.js:1182
+#: assets/admin/app.js:1201
+#: assets/admin/app.js:1203
 msgid "Bank transfer discount"
 msgstr ""
 
-#: assets/admin/app.js:1187
+#: assets/admin/app.js:1208
 msgid "No cash on delivery for downloads"
 msgstr ""
 
-#: assets/admin/app.js:1188
+#: assets/admin/app.js:1209
 msgid "Hides cash on delivery when nothing is shipped."
 msgstr ""
 
-#: assets/admin/app.js:1191
+#: assets/admin/app.js:1212
 msgid "No cash on delivery without shipping"
 msgstr ""
 
-#: assets/admin/app.js:1198
-#: assets/admin/app.js:1202
+#: assets/admin/app.js:1219
+#: assets/admin/app.js:1223
 msgid "Local pickup: pay on collection"
 msgstr ""
 
-#: assets/admin/app.js:1199
+#: assets/admin/app.js:1220
 msgid "Preselects cash on delivery and marks it as recommended for local pickup."
 msgstr ""
 
-#: assets/admin/app.js:1206
+#: assets/admin/app.js:1227
 msgid "Pay on collection"
 msgstr ""
 
-#: assets/admin/app.js:1212
+#: assets/admin/app.js:1233
 msgid "New customers: no cash on delivery for large orders"
 msgstr ""
 
-#: assets/admin/app.js:1213
+#: assets/admin/app.js:1234
 msgid "Hides cash on delivery above 500 for customers without previous orders."
 msgstr ""
 
-#: assets/admin/app.js:1216
+#: assets/admin/app.js:1237
 msgid "New customers: no cash on delivery above 500"
 msgstr ""
 
-#: assets/admin/app.js:1223
+#: assets/admin/app.js:1244
 msgid "For your first order above 500 please choose an online payment."
 msgstr ""
 
-#: assets/admin/app.js:1228
+#: assets/admin/app.js:1249
 msgid "Business customers: recommend bank transfer"
 msgstr ""
 
-#: assets/admin/app.js:1229
+#: assets/admin/app.js:1250
 msgid "Moves bank transfer to the top for buyers with a VAT number."
 msgstr ""
 
-#: assets/admin/app.js:1232
+#: assets/admin/app.js:1253
 msgid "Business customers: bank transfer first"
 msgstr ""
 
-#: assets/admin/app.js:1236
+#: assets/admin/app.js:1257
 msgid "For companies"
 msgstr ""
 
-#: assets/admin/app.js:1277
+#: assets/admin/app.js:1263
+msgid "Cash on delivery fee that falls with the order"
+msgstr ""
+
+#: assets/admin/app.js:1264
+msgid "Charges 10 for small orders, 5 from 150 and nothing from 300, taxed like the products."
+msgstr ""
+
+#: assets/admin/app.js:1267
+msgid "Cash on delivery fee by order amount"
+msgstr ""
+
+#: assets/admin/app.js:1287
+msgid "Cash on delivery for returning customers"
+msgstr ""
+
+#: assets/admin/app.js:1288
+msgid "Shows cash on delivery as unavailable to guests and on the first order, with the reason."
+msgstr ""
+
+#: assets/admin/app.js:1291
+msgid "Cash on delivery from the second order"
+msgstr ""
+
+#: assets/admin/app.js:1296
+msgid "Cash on delivery is available from your second order. Log in if you have an account."
+msgstr ""
+
+#: assets/admin/app.js:1301
+msgid "Clearer name for cash on delivery"
+msgstr ""
+
+#: assets/admin/app.js:1302
+msgid "Explains that the courier takes cash and cards. Skips local pickup."
+msgstr ""
+
+#: assets/admin/app.js:1305
+msgid "Cash on delivery: pay the courier"
+msgstr ""
+
+#: assets/admin/app.js:1307
+msgid "Pay the courier"
+msgstr ""
+
+#: assets/admin/app.js:1307
+msgid "Pay in cash or by card when you receive the parcel."
+msgstr ""
+
+#: assets/admin/app.js:1312
+msgid "No cash on delivery for products on backorder"
+msgstr ""
+
+#: assets/admin/app.js:1313
+msgid "Shows cash on delivery as unavailable while the order waits for stock."
+msgstr ""
+
+#: assets/admin/app.js:1316
+msgid "No cash on delivery on backorder"
+msgstr ""
+
+#: assets/admin/app.js:1318
+msgid "Your order contains products on backorder. Please choose an online payment."
+msgstr ""
+
+#: assets/admin/app.js:1323
+msgid "No cash on delivery for heavy parcels"
+msgstr ""
+
+#: assets/admin/app.js:1324
+msgid "Shows cash on delivery as unavailable above 30 in the store weight unit."
+msgstr ""
+
+#: assets/admin/app.js:1327
+msgid "No cash on delivery above 30"
+msgstr ""
+
+#: assets/admin/app.js:1329
+msgid "Cash on delivery is not available for parcels this heavy."
+msgstr ""
+
+#: assets/admin/app.js:1334
+msgid "Bank transfer from an amount"
+msgstr ""
+
+#: assets/admin/app.js:1335
+msgid "Offers bank transfer for orders of at least 50."
+msgstr ""
+
+#: assets/admin/app.js:1338
+msgid "Bank transfer from 50"
+msgstr ""
+
+#: assets/admin/app.js:1340
+msgid "Bank transfer is available for orders of at least 50."
+msgstr ""
+
 #: assets/admin/app.js:1380
-#: assets/admin/app.js:1773
-#: assets/admin/app.js:1834
+#: assets/admin/app.js:1483
+#: assets/admin/app.js:1876
+#: assets/admin/app.js:1937
 msgid "Remove"
 msgstr ""
 
-#: assets/admin/app.js:1306
+#: assets/admin/app.js:1409
 msgid "Add"
 msgstr ""
 
-#: assets/admin/app.js:1394
+#: assets/admin/app.js:1497
 msgid "Search products (at least 2 letters)"
 msgstr ""
 
-#: assets/admin/app.js:1432
-#: assets/admin/app.js:1551
+#: assets/admin/app.js:1535
+#: assets/admin/app.js:1654
 msgid "Operator"
 msgstr ""
 
-#: assets/admin/app.js:1457
+#: assets/admin/app.js:1560
 msgid "Upper value"
 msgstr ""
 
-#: assets/admin/app.js:1478
+#: assets/admin/app.js:1581
 msgid "From"
 msgstr ""
 
-#: assets/admin/app.js:1493
+#: assets/admin/app.js:1596
 msgid "To"
 msgstr ""
 
-#: assets/admin/app.js:1494
+#: assets/admin/app.js:1597
 msgid "A range past midnight, such as 22:00 to 06:00, is allowed."
 msgstr ""
 
-#: assets/admin/app.js:1494
+#: assets/admin/app.js:1597
 msgid "Leave empty for an open range."
 msgstr ""
 
-#: assets/admin/app.js:1536
+#: assets/admin/app.js:1639
 msgid "Coupon codes, or * for any coupon"
 msgstr ""
 
-#: assets/admin/app.js:1536
+#: assets/admin/app.js:1639
 msgid "Type a value and press Enter"
 msgstr ""
 
-#: assets/admin/app.js:1559
+#: assets/admin/app.js:1662
 msgid "is one of"
 msgstr ""
 
-#: assets/admin/app.js:1560
+#: assets/admin/app.js:1663
 msgid "is none of"
 msgstr ""
 
-#: assets/admin/app.js:1567
+#: assets/admin/app.js:1670
 msgid "Match"
 msgstr ""
 
-#: assets/admin/app.js:1575
+#: assets/admin/app.js:1678
 msgid "Any of the values"
 msgstr ""
 
-#: assets/admin/app.js:1576
+#: assets/admin/app.js:1679
 msgid "All of the values"
 msgstr ""
 
-#: assets/admin/app.js:1582
+#: assets/admin/app.js:1685
 msgid "Values"
 msgstr ""
 
-#: assets/admin/app.js:1628
+#: assets/admin/app.js:1731
 msgid "Condition"
 msgstr ""
 
-#: assets/admin/app.js:1654
-#: assets/admin/app.js:1679
+#: assets/admin/app.js:1757
+#: assets/admin/app.js:1782
 msgid "Value"
 msgstr ""
 
 #. translators: %s: currency code.
-#: assets/admin/app.js:1657
+#: assets/admin/app.js:1760
 #, js-format
 msgid "Amount (%s)"
 msgstr ""
 
 #. translators: %s: weight unit.
-#: assets/admin/app.js:1660
-#: assets/admin/app.js:3282
+#: assets/admin/app.js:1763
+#: assets/admin/app.js:3433
 #, js-format
 msgid "Weight (%s)"
 msgstr ""
 
-#: assets/admin/app.js:1687
+#: assets/admin/app.js:1790
 msgid "Yes"
 msgstr ""
 
-#: assets/admin/app.js:1688
+#: assets/admin/app.js:1791
 msgid "No"
 msgstr ""
 
-#: assets/admin/app.js:1706
+#: assets/admin/app.js:1809
 msgid "Remove condition"
 msgstr ""
 
-#: assets/admin/app.js:1722
+#: assets/admin/app.js:1825
 msgid "Tiers"
 msgstr ""
 
-#: assets/admin/app.js:1726
-msgid "The tier with the highest \"from\" amount that the order reaches applies."
+#: assets/admin/app.js:1829
+msgid "The tier with the highest \"from\" amount that the order reaches applies. Use a negative fee for a discount."
 msgstr ""
 
-#: assets/admin/app.js:1735
+#: assets/admin/app.js:1838
 msgid "From amount"
 msgstr ""
 
-#: assets/admin/app.js:1742
+#: assets/admin/app.js:1845
 msgid "Fee"
 msgstr ""
 
-#: assets/admin/app.js:1749
-#: assets/admin/app.js:1882
-#: assets/admin/app.js:2782
+#: assets/admin/app.js:1852
+#: assets/admin/app.js:1985
+#: assets/admin/app.js:2905
 msgid "Type"
 msgstr ""
 
-#: assets/admin/app.js:1757
-#: assets/admin/app.js:1890
+#: assets/admin/app.js:1860
+#: assets/admin/app.js:1993
 msgid "Fixed amount"
 msgstr ""
 
-#: assets/admin/app.js:1758
-#: assets/admin/app.js:1891
+#: assets/admin/app.js:1861
+#: assets/admin/app.js:1994
 msgid "Percentage"
 msgstr ""
 
-#: assets/admin/app.js:1786
+#: assets/admin/app.js:1889
 msgid "Add tier"
 msgstr ""
 
-#: assets/admin/app.js:1812
+#: assets/admin/app.js:1915
 msgid "Amounts in other currencies (optional)"
 msgstr ""
 
-#: assets/admin/app.js:1816
+#: assets/admin/app.js:1919
 msgid "Without an amount here, the fee is converted from the store currency with the rate of your currency switcher."
 msgstr ""
 
-#: assets/admin/app.js:1845
+#: assets/admin/app.js:1948
 msgid "Choose a currency"
 msgstr ""
 
-#: assets/admin/app.js:1862
+#: assets/admin/app.js:1965
 msgid "Add currency"
 msgstr ""
 
-#: assets/admin/app.js:1892
+#: assets/admin/app.js:1995
 msgid "Amount per item"
 msgstr ""
 
-#: assets/admin/app.js:1893
+#: assets/admin/app.js:1996
 msgid "Tiers by order amount"
 msgstr ""
 
-#: assets/admin/app.js:1903
+#: assets/admin/app.js:2006
 msgid "Percent"
 msgstr ""
 
-#: assets/admin/app.js:1903
+#: assets/admin/app.js:2006
 msgid "Amount"
 msgstr ""
 
-#: assets/admin/app.js:1904
+#: assets/admin/app.js:2007
 msgid "Net amount. Use a negative value for a discount."
 msgstr ""
 
-#: assets/admin/app.js:1912
+#: assets/admin/app.js:2015
 msgid "Minimum"
 msgstr ""
 
-#: assets/admin/app.js:1919
+#: assets/admin/app.js:2022
 msgid "Maximum"
 msgstr ""
 
-#: assets/admin/app.js:1943
+#: assets/admin/app.js:2046
 msgid "Label shown to the customer"
 msgstr ""
 
-#: assets/admin/app.js:1956
+#: assets/admin/app.js:2061
 msgid "Tax class"
 msgstr ""
 
-#: assets/admin/app.js:1974
+#: assets/admin/app.js:2064
+msgid "Works like shipping taxed by cart items: the standard rate when any product uses it, otherwise the first class from the tax settings. Without taxable products the fee has no tax."
+msgstr ""
+
+#: assets/admin/app.js:2065
+msgid "A discount always lowers the tax of the products, whatever the class."
+msgstr ""
+
+#: assets/admin/app.js:2074
+msgid "Same as the products in the cart"
+msgstr ""
+
+#: assets/admin/app.js:2087
 msgid "Taxable"
 msgstr ""
 
-#: assets/admin/app.js:2004
+#: assets/admin/app.js:2121
 msgid "(disabled)"
 msgstr ""
 
-#: assets/admin/app.js:2019
+#: assets/admin/app.js:2136
 msgid "Minimum order amount"
 msgstr ""
 
-#: assets/admin/app.js:2026
+#: assets/admin/app.js:2143
 msgid "Maximum order amount"
 msgstr ""
 
-#: assets/admin/app.js:2043
+#: assets/admin/app.js:2160
 msgid "Badge text"
 msgstr ""
 
-#: assets/admin/app.js:2052
+#: assets/admin/app.js:2169
 msgid "Position"
 msgstr ""
 
-#: assets/admin/app.js:2052
+#: assets/admin/app.js:2169
 msgid "1 puts the payment methods at the top of the list."
 msgstr ""
 
-#: assets/admin/app.js:2064
+#: assets/admin/app.js:2181
 msgid "Title"
 msgstr ""
 
-#: assets/admin/app.js:2071
+#: assets/admin/app.js:2188
 msgid "Description"
 msgstr ""
 
-#: assets/admin/app.js:2091
+#: assets/admin/app.js:2208
 msgid "Action"
 msgstr ""
 
-#: assets/admin/app.js:2105
+#: assets/admin/app.js:2222
 msgid "Remove action"
 msgstr ""
 
-#: assets/admin/app.js:2120
+#: assets/admin/app.js:2237
 msgid "Choose at least one payment method. The rules cannot be saved while an action has none."
 msgstr ""
 
-#: assets/admin/app.js:2129
+#: assets/admin/app.js:2242
+msgid "The classic checkout changes the payment method itself. The checkout block has no way to do that, so it shows the text below the list of payment methods."
+msgstr ""
+
+#: assets/admin/app.js:2249
 msgid "Reason shown to the customer (optional)"
 msgstr ""
 
-#: assets/admin/app.js:2130
-msgid "Displayed in the classic checkout next to unavailable payment methods."
-msgstr ""
-
-#: assets/admin/app.js:2169
-msgid "Rule name"
-msgstr ""
-
-#: assets/admin/app.js:2174
-msgid "For example: no cash on delivery abroad"
-msgstr ""
-
-#: assets/admin/app.js:2184
-msgid "Priority"
-msgstr ""
-
-#: assets/admin/app.js:2185
-msgid "Lower numbers run first."
-msgstr ""
-
-#: assets/admin/app.js:2200
-msgid "After this rule"
-msgstr ""
-
-#: assets/admin/app.js:2203
-msgid "Stop processing other rules"
-msgstr ""
-
-#: assets/admin/app.js:2210
-msgid "Conditions"
-msgstr ""
-
-#: assets/admin/app.js:2214
-msgid "All conditions in a group must match. The rule applies when any group matches. A rule without conditions always applies."
+#: assets/admin/app.js:2252
+msgid "Shown next to the payment method in the classic checkout, and below the list of payment methods in the checkout block and on the order payment page."
 msgstr ""
 
 #: assets/admin/app.js:2253
+msgid "Shown when \"Show unavailable payment methods with the reason\" is on in the settings."
+msgstr ""
+
+#: assets/admin/app.js:2292
+msgid "Rule name"
+msgstr ""
+
+#: assets/admin/app.js:2297
+msgid "For example: no cash on delivery abroad"
+msgstr ""
+
+#: assets/admin/app.js:2307
+msgid "Priority"
+msgstr ""
+
+#: assets/admin/app.js:2308
+msgid "Lower numbers run first."
+msgstr ""
+
+#: assets/admin/app.js:2323
+msgid "After this rule"
+msgstr ""
+
+#: assets/admin/app.js:2326
+msgid "Stop processing other rules"
+msgstr ""
+
+#: assets/admin/app.js:2333
+msgid "Conditions"
+msgstr ""
+
+#: assets/admin/app.js:2337
+msgid "All conditions in a group must match. The rule applies when any group matches. A rule without conditions always applies."
+msgstr ""
+
+#: assets/admin/app.js:2376
 msgid "Add condition"
 msgstr ""
 
-#: assets/admin/app.js:2269
+#: assets/admin/app.js:2392
 msgid "Add an alternative group (or)"
 msgstr ""
 
-#: assets/admin/app.js:2271
+#: assets/admin/app.js:2394
 msgid "Actions"
 msgstr ""
 
-#: assets/admin/app.js:2301
+#: assets/admin/app.js:2424
 msgid "Add action"
 msgstr ""
 
-#: assets/admin/app.js:2314
+#: assets/admin/app.js:2437
 msgid "Start from a template"
 msgstr ""
 
 #. translators: %s: payment method ids.
-#: assets/admin/app.js:2332
+#: assets/admin/app.js:2455
 #, js-format
 msgid "Needs: %s"
 msgstr ""
 
-#: assets/admin/app.js:2345
+#: assets/admin/app.js:2468
 msgid "Add this rule"
 msgstr ""
 
-#: assets/admin/app.js:2423
+#: assets/admin/app.js:2546
 msgid "Some actions have no payment method. Choose at least one in:"
 msgstr ""
 
-#: assets/admin/app.js:2444
+#: assets/admin/app.js:2567
 msgid "Rules saved with corrections:"
 msgstr ""
 
-#: assets/admin/app.js:2447
+#: assets/admin/app.js:2570
 msgid "Rules saved."
 msgstr ""
 
-#: assets/admin/app.js:2467
-#: assets/admin/app.js:4047
+#: assets/admin/app.js:2590
+#: assets/admin/app.js:4198
 msgid "Rules"
 msgstr ""
 
-#: assets/admin/app.js:2468
+#: assets/admin/app.js:2591
 msgid "Conditions, limits, fees and discounts"
 msgstr ""
 
-#: assets/admin/app.js:2472
+#: assets/admin/app.js:2595
 msgid "Rules run after the quick matrix, from the lowest priority number. Changes take effect after you save."
 msgstr ""
 
-#: assets/admin/app.js:2488
+#: assets/admin/app.js:2611
 msgid "Templates"
 msgstr ""
 
-#: assets/admin/app.js:2501
+#: assets/admin/app.js:2624
 msgid "Add rule"
 msgstr ""
 
-#: assets/admin/app.js:2503
+#: assets/admin/app.js:2626
 msgid "Save rules"
 msgstr ""
 
-#: assets/admin/app.js:2531
+#: assets/admin/app.js:2654
 msgid "Rule enabled"
 msgstr ""
 
 #. translators: %d: rule priority.
-#: assets/admin/app.js:2545
+#: assets/admin/app.js:2668
 #, js-format
 msgid "priority %d"
 msgstr ""
 
-#: assets/admin/app.js:2546
+#: assets/admin/app.js:2669
 msgid "stops"
 msgstr ""
 
-#: assets/admin/app.js:2552
+#: assets/admin/app.js:2675
 msgid "Rule actions"
 msgstr ""
 
-#: assets/admin/app.js:2556
+#: assets/admin/app.js:2679
 msgid "Move up"
 msgstr ""
 
-#: assets/admin/app.js:2566
+#: assets/admin/app.js:2689
 msgid "Move down"
 msgstr ""
 
-#: assets/admin/app.js:2575
+#: assets/admin/app.js:2698
 msgid "Close"
 msgstr ""
 
-#: assets/admin/app.js:2575
+#: assets/admin/app.js:2698
 msgid "Edit"
 msgstr ""
 
-#: assets/admin/app.js:2583
+#: assets/admin/app.js:2706
 msgid "Duplicate"
 msgstr ""
 
 #. translators: %s: rule name.
-#: assets/admin/app.js:2588
+#: assets/admin/app.js:2711
 #, js-format
 msgid "%s (copy)"
 msgstr ""
 
-#: assets/admin/app.js:2597
+#: assets/admin/app.js:2720
 msgid "Delete this rule?"
 msgstr ""
 
-#: assets/admin/app.js:2612
+#: assets/admin/app.js:2735
 msgid "Yes, delete"
 msgstr ""
 
-#: assets/admin/app.js:2623
+#: assets/admin/app.js:2746
 msgid "Cancel"
 msgstr ""
 
-#: assets/admin/app.js:2628
+#: assets/admin/app.js:2751
 msgid "Delete"
 msgstr ""
 
-#: assets/admin/app.js:2651
+#: assets/admin/app.js:2774
 msgid "No rules yet"
 msgstr ""
 
-#: assets/admin/app.js:2655
+#: assets/admin/app.js:2778
 msgid "Start with the quick matrix, or add a rule for limits, countries, fees and discounts."
 msgstr ""
 
-#: assets/admin/app.js:2722
-#: assets/admin/app.js:4048
+#: assets/admin/app.js:2845
+#: assets/admin/app.js:4199
 msgid "Surcharge restriction"
 msgstr ""
 
-#: assets/admin/app.js:2723
+#: assets/admin/app.js:2846
 msgid "Fees for consumers by payment type"
 msgstr ""
 
-#: assets/admin/app.js:2727
+#: assets/admin/app.js:2850
 msgid "In many countries a shop may not charge consumers extra for paying by card or bank transfer. When this mode is on, positive fees for restricted payment types are not charged to consumers. Discounts are always allowed, and business customers who provide a VAT or tax number are not restricted."
 msgstr ""
 
-#: assets/admin/app.js:2730
-#: assets/admin/app.js:2920
+#: assets/admin/app.js:2853
+#: assets/admin/app.js:3059
 msgid "Save"
 msgstr ""
 
-#: assets/admin/app.js:2741
+#: assets/admin/app.js:2864
 msgid "This setting helps you apply rules you have chosen. It is not legal advice: check which surcharge rules apply to your shop and its customers."
 msgstr ""
 
-#: assets/admin/app.js:2747
+#: assets/admin/app.js:2870
 msgid "Restrict surcharges for consumers"
 msgstr ""
 
-#: assets/admin/app.js:2752
-#: assets/admin/app.js:2754
+#: assets/admin/app.js:2875
+#: assets/admin/app.js:2877
 msgid "Restricted payment types"
 msgstr ""
 
-#: assets/admin/app.js:2763
+#: assets/admin/app.js:2886
 msgid "Payment method types"
 msgstr ""
 
-#: assets/admin/app.js:2767
+#: assets/admin/app.js:2890
 msgid "A payment method without a type is treated as restricted, so a new payment method never starts charging consumers by accident."
 msgstr ""
 
-#: assets/admin/app.js:2781
-#: assets/admin/app.js:3515
+#: assets/admin/app.js:2904
+#: assets/admin/app.js:3666
 msgid "Payment method"
 msgstr ""
 
-#: assets/admin/app.js:2783
+#: assets/admin/app.js:2906
 msgid "Maximum fee (optional)"
 msgstr ""
 
-#: assets/admin/app.js:2800
+#: assets/admin/app.js:2923
 msgid "disabled"
 msgstr ""
 
 #. translators: %s: detected payment type.
-#: assets/admin/app.js:2815
+#: assets/admin/app.js:2938
 #, js-format
 msgid "Detected: %s"
 msgstr ""
 
-#: assets/admin/app.js:2816
+#: assets/admin/app.js:2939
 msgid "Not set (restricted)"
 msgstr ""
 
-#: assets/admin/app.js:2842
+#: assets/admin/app.js:2965
 msgid "Business customer fields"
 msgstr ""
 
-#: assets/admin/app.js:2847
+#: assets/admin/app.js:2970
 msgid "Checkout fields with a VAT or tax number, one per line"
 msgstr ""
 
-#: assets/admin/app.js:2848
-msgid "A customer counts as a business only when one of these fields is filled. Block checkout fields use their full id, for example namespace/vat-number."
+#: assets/admin/app.js:2971
+msgid "A customer counts as a business only when one of these fields holds a number. Block checkout fields use their full id, for example namespace/vat-number."
 msgstr ""
 
-#: assets/admin/app.js:2898
+#: assets/admin/app.js:2992
+msgid "Accept only correctly built numbers"
+msgstr ""
+
+#: assets/admin/app.js:3000
+msgid "Checks the control digit of a Polish NIP and the structure of EU VAT numbers, so a consumer who types anything into the field is not charged a restricted fee. The number is not looked up in any register."
+msgstr ""
+
+#: assets/admin/app.js:3037
 msgid "No fallback"
 msgstr ""
 
-#: assets/admin/app.js:2918
+#: assets/admin/app.js:3057
 msgid "Safety net and display"
 msgstr ""
 
-#: assets/admin/app.js:2929
+#: assets/admin/app.js:3068
 msgid "Fallback payment method"
 msgstr ""
 
-#: assets/admin/app.js:2930
+#: assets/admin/app.js:3069
 msgid "Offered when the rules would leave the customer without any payment method. It must be available for the order in WooCommerce."
 msgstr ""
 
-#: assets/admin/app.js:2944
+#: assets/admin/app.js:3083
 msgid "Fallback and hide rules"
 msgstr ""
 
-#: assets/admin/app.js:2947
+#: assets/admin/app.js:3086
 msgid "Use the fallback even if a rule hides it"
 msgstr ""
 
-#: assets/admin/app.js:2957
+#: assets/admin/app.js:3096
 msgid "Message when no payment method is available"
 msgstr ""
 
-#: assets/admin/app.js:2958
+#: assets/admin/app.js:3097
 msgid "Leave empty to keep the WooCommerce message."
 msgstr ""
 
-#: assets/admin/app.js:2970
-msgid "Classic checkout display"
+#: assets/admin/app.js:3109
+msgid "Reasons for the customer"
 msgstr ""
 
-#: assets/admin/app.js:2977
+#: assets/admin/app.js:3116
 msgid "Unavailable payment methods"
 msgstr ""
 
-#: assets/admin/app.js:2980
+#: assets/admin/app.js:3119
 msgid "Show unavailable payment methods with the reason"
 msgstr ""
 
-#: assets/admin/app.js:2990
+#: assets/admin/app.js:3129
 msgid "Heading of the list"
 msgstr ""
 
-#: assets/admin/app.js:2991
-msgid "The list uses the template checkout/unavailable-methods.php, which your theme can override."
+#: assets/admin/app.js:3130
+msgid "The classic checkout uses the template checkout/unavailable-methods.php, which your theme can override."
 msgstr ""
 
-#: assets/admin/app.js:3004
+#: assets/admin/app.js:3143
 msgid "Checkout display"
 msgstr ""
 
-#: assets/admin/app.js:3011
+#: assets/admin/app.js:3150
 msgid "Fee next to the method name"
 msgstr ""
 
-#: assets/admin/app.js:3014
-msgid "Show the fee or discount next to the payment method name (classic checkout)"
+#: assets/admin/app.js:3153
+msgid "Show the fee or discount of every payment method before it is chosen"
 msgstr ""
 
-#: assets/admin/app.js:3024
+#: assets/admin/app.js:3162
+msgid "Notes in the checkout block"
+msgstr ""
+
+#: assets/admin/app.js:3165
+msgid "Show badges, fees, texts and reasons below the list of payment methods"
+msgstr ""
+
+#: assets/admin/app.js:3175
 msgid "Express buttons in the checkout block"
 msgstr ""
 
-#: assets/admin/app.js:3025
+#: assets/admin/app.js:3176
 msgid "One per line: client name=payment method id, for example googlepay=stripe. Express buttons follow the rules of that payment method and never get a fee."
 msgstr ""
 
-#: assets/admin/app.js:3049
+#: assets/admin/app.js:3200
 msgid "Maintenance"
 msgstr ""
 
-#: assets/admin/app.js:3055
+#: assets/admin/app.js:3206
 msgid "Write every decision to the WooCommerce log (source: beziworld-payment-rules)"
 msgstr ""
 
-#: assets/admin/app.js:3062
+#: assets/admin/app.js:3213
 msgid "Keep rules and settings when the plugin is deleted"
 msgstr ""
 
 #. translators: %s: rule name.
-#: assets/admin/app.js:3081
+#: assets/admin/app.js:3232
 #, js-format
 msgid "Rule \"%s\" matched."
 msgstr ""
 
 #. translators: %s: rule name.
-#: assets/admin/app.js:3084
+#: assets/admin/app.js:3235
 #, js-format
 msgid "Rule \"%s\" stopped further rules."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3087
+#: assets/admin/app.js:3238
 #, js-format
 msgid "%1$s hidden by \"%2$s\"."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3090
+#: assets/admin/app.js:3241
 #, js-format
 msgid "%1$s not in the \"show only\" list of \"%2$s\"."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3093
+#: assets/admin/app.js:3244
 #, js-format
 msgid "%1$s shown as unavailable by \"%2$s\"."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3096
+#: assets/admin/app.js:3247
 #, js-format
 msgid "%1$s outside the amount limit of \"%2$s\"."
 msgstr ""
 
 #. translators: %s: payment method.
-#: assets/admin/app.js:3099
+#: assets/admin/app.js:3250
 #, js-format
 msgid "No method was left, so the fallback %s is offered."
 msgstr ""
 
-#: assets/admin/app.js:3101
+#: assets/admin/app.js:3252
 msgid "No payment method is left for this order."
 msgstr ""
 
 #. translators: 1: amount, 2: payment method, 3: rule name.
-#: assets/admin/app.js:3104
+#: assets/admin/app.js:3255
 #, js-format
 msgid "Fee %1$s for %2$s from \"%3$s\"."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3107
+#: assets/admin/app.js:3258
 #, js-format
 msgid "Fee for %1$s from \"%2$s\" not charged: restricted payment type for consumers."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3110
+#: assets/admin/app.js:3261
 #, js-format
 msgid "Fee for %1$s from \"%2$s\" not charged: the payment method has no type."
 msgstr ""
 
 #. translators: 1: payment method, 2: rule name.
-#: assets/admin/app.js:3113
+#: assets/admin/app.js:3264
 #, js-format
 msgid "Fee for %1$s from \"%2$s\" reduced to the maximum fee."
 msgstr ""
 
-#: assets/admin/app.js:3115
+#: assets/admin/app.js:3266
 msgid "Express payments never get a fee."
 msgstr ""
 
-#: assets/admin/app.js:3176
-#: assets/admin/app.js:3189
 #: assets/admin/app.js:3327
+#: assets/admin/app.js:3340
+#: assets/admin/app.js:3478
 msgid "Unknown"
 msgstr ""
 
-#: assets/admin/app.js:3181
-#: assets/admin/app.js:3316
+#: assets/admin/app.js:3332
+#: assets/admin/app.js:3467
 msgid "Not chosen yet"
 msgstr ""
 
-#: assets/admin/app.js:3239
-#: assets/admin/app.js:4050
+#: assets/admin/app.js:3390
+#: assets/admin/app.js:4201
 msgid "Simulator"
 msgstr ""
 
-#: assets/admin/app.js:3240
+#: assets/admin/app.js:3391
 msgid "What would the customer see?"
 msgstr ""
 
-#: assets/admin/app.js:3244
+#: assets/admin/app.js:3395
 msgid "Describe an order and see which payment methods remain, which fees apply and which rule decided. The simulator uses the saved configuration."
 msgstr ""
 
-#: assets/admin/app.js:3250
-#: assets/admin/app.js:3664
+#: assets/admin/app.js:3401
+#: assets/admin/app.js:3815
 msgid "Checking..."
 msgstr ""
 
-#: assets/admin/app.js:3250
+#: assets/admin/app.js:3401
 msgid "Run simulation"
 msgstr ""
 
-#: assets/admin/app.js:3253
+#: assets/admin/app.js:3404
 msgid "Delivery"
 msgstr ""
 
-#: assets/admin/app.js:3261
+#: assets/admin/app.js:3412
 msgid "Shipping cost"
 msgstr ""
 
-#: assets/admin/app.js:3279
+#: assets/admin/app.js:3430
 msgid "Products total"
 msgstr ""
 
-#: assets/admin/app.js:3280
+#: assets/admin/app.js:3431
 msgid "Quantity of each product"
 msgstr ""
 
-#: assets/admin/app.js:3298
+#: assets/admin/app.js:3449
 msgid "Coupons"
 msgstr ""
 
-#: assets/admin/app.js:3302
+#: assets/admin/app.js:3453
 msgid "Coupon code"
 msgstr ""
 
-#: assets/admin/app.js:3309
+#: assets/admin/app.js:3460
 msgid "Customer and payment"
 msgstr ""
 
-#: assets/admin/app.js:3315
+#: assets/admin/app.js:3466
 msgid "Chosen payment method"
 msgstr ""
 
-#: assets/admin/app.js:3349
+#: assets/admin/app.js:3500
 msgid "Logged in"
 msgstr ""
 
-#: assets/admin/app.js:3356
+#: assets/admin/app.js:3507
 msgid "Business with a VAT number"
 msgstr ""
 
-#: assets/admin/app.js:3363
+#: assets/admin/app.js:3514
 msgid "Express payment button"
 msgstr ""
 
-#: assets/admin/app.js:3374
+#: assets/admin/app.js:3525
 msgid "Payment methods offered"
 msgstr ""
 
-#: assets/admin/app.js:3385
+#: assets/admin/app.js:3536
 msgid "(preselected)"
 msgstr ""
 
-#: assets/admin/app.js:3386
+#: assets/admin/app.js:3537
 msgid "(fallback)"
 msgstr ""
 
-#: assets/admin/app.js:3389
+#: assets/admin/app.js:3540
 msgid "None"
 msgstr ""
 
-#: assets/admin/app.js:3395
+#: assets/admin/app.js:3546
 msgid "Hidden or unavailable"
 msgstr ""
 
-#: assets/admin/app.js:3409
-#: assets/admin/app.js:3519
+#: assets/admin/app.js:3560
+#: assets/admin/app.js:3670
 msgid "Fees and discounts"
 msgstr ""
 
-#: assets/admin/app.js:3421
+#: assets/admin/app.js:3572
 msgid "No fee for the chosen payment method."
 msgstr ""
 
-#: assets/admin/app.js:3421
+#: assets/admin/app.js:3572
 msgid "Fees apply only after the customer chooses a payment method."
 msgstr ""
 
-#: assets/admin/app.js:3423
+#: assets/admin/app.js:3574
 msgid "How the decision was made"
 msgstr ""
 
-#: assets/admin/app.js:3431
+#: assets/admin/app.js:3582
 msgid "No rule matched this order."
 msgstr ""
 
-#: assets/admin/app.js:3475
-#: assets/admin/app.js:4051
+#: assets/admin/app.js:3626
+#: assets/admin/app.js:4202
 msgid "Report"
 msgstr ""
 
-#: assets/admin/app.js:3476
+#: assets/admin/app.js:3627
 msgid "Payment methods in placed orders"
 msgstr ""
 
-#: assets/admin/app.js:3480
+#: assets/admin/app.js:3631
 msgid "Counted when an order is placed, in the store currency. Orders placed before the plugin was installed are not included."
 msgstr ""
 
-#: assets/admin/app.js:3488
+#: assets/admin/app.js:3639
 msgid "Last 7 days"
 msgstr ""
 
-#: assets/admin/app.js:3489
+#: assets/admin/app.js:3640
 msgid "Last 30 days"
 msgstr ""
 
-#: assets/admin/app.js:3490
+#: assets/admin/app.js:3641
 msgid "Last 90 days"
 msgstr ""
 
-#: assets/admin/app.js:3491
+#: assets/admin/app.js:3642
 msgid "Last 365 days"
 msgstr ""
 
-#: assets/admin/app.js:3496
+#: assets/admin/app.js:3647
 msgid "Loading..."
 msgstr ""
 
-#: assets/admin/app.js:3501
+#: assets/admin/app.js:3652
 msgid "No orders in this period"
 msgstr ""
 
-#: assets/admin/app.js:3516
+#: assets/admin/app.js:3667
 msgid "Orders"
 msgstr ""
 
-#: assets/admin/app.js:3517
+#: assets/admin/app.js:3668
 msgid "Share"
 msgstr ""
 
-#: assets/admin/app.js:3518
+#: assets/admin/app.js:3669
 msgid "Revenue"
 msgstr ""
 
-#: assets/admin/app.js:3531
+#: assets/admin/app.js:3682
 msgid "No payment needed"
 msgstr ""
 
-#: assets/admin/app.js:3544
+#: assets/admin/app.js:3695
 msgid "Rules matched in placed orders"
 msgstr ""
 
-#: assets/admin/app.js:3611
+#: assets/admin/app.js:3762
 msgid "The file is not valid JSON."
 msgstr ""
 
-#: assets/admin/app.js:3620
+#: assets/admin/app.js:3771
 msgid "Imported with corrections:"
 msgstr ""
 
-#: assets/admin/app.js:3621
+#: assets/admin/app.js:3772
 msgid "Configuration imported."
 msgstr ""
 
-#: assets/admin/app.js:3636
+#: assets/admin/app.js:3787
 msgid "Error"
 msgstr ""
 
-#: assets/admin/app.js:3637
+#: assets/admin/app.js:3788
 msgid "Warning"
 msgstr ""
 
-#: assets/admin/app.js:3638
+#: assets/admin/app.js:3789
 msgid "Note"
 msgstr ""
 
-#: assets/admin/app.js:3653
+#: assets/admin/app.js:3804
 msgid "Diagnostics"
 msgstr ""
 
-#: assets/admin/app.js:3654
+#: assets/admin/app.js:3805
 msgid "Configuration check"
 msgstr ""
 
-#: assets/admin/app.js:3658
+#: assets/admin/app.js:3809
 msgid "Finds rules that point to removed payment or shipping methods, fees that will not be charged and settings that leave customers without a way to pay."
 msgstr ""
 
-#: assets/admin/app.js:3661
+#: assets/admin/app.js:3812
 msgid "Check again"
 msgstr ""
 
-#: assets/admin/app.js:3680
+#: assets/admin/app.js:3831
 msgid "No problems found."
 msgstr ""
 
-#: assets/admin/app.js:3691
+#: assets/admin/app.js:3842
 msgid "Import and export"
 msgstr ""
 
-#: assets/admin/app.js:3692
+#: assets/admin/app.js:3843
 msgid "Move the configuration between stores"
 msgstr ""
 
-#: assets/admin/app.js:3696
+#: assets/admin/app.js:3847
 msgid "The file holds the rules, the quick matrix and the settings. Importing replaces all three. Payment method ids must match in the target store."
 msgstr ""
 
-#: assets/admin/app.js:3703
+#: assets/admin/app.js:3854
 msgid "Download export"
 msgstr ""
 
-#: assets/admin/app.js:3707
+#: assets/admin/app.js:3858
 msgid "Importing..."
 msgstr ""
 
-#: assets/admin/app.js:3707
+#: assets/admin/app.js:3858
 msgid "Import from file"
 msgstr ""
 
-#: assets/admin/app.js:3714
+#: assets/admin/app.js:3865
 msgid "The same is available from the command line: wp bwpr export, wp bwpr import, wp bwpr diagnose and wp bwpr simulate."
 msgstr ""
 
-#: assets/admin/app.js:3746
+#: assets/admin/app.js:3897
 msgid "Copied"
 msgstr ""
 
-#: assets/admin/app.js:3746
+#: assets/admin/app.js:3897
 msgid "Copy"
 msgstr ""
 
-#: assets/admin/app.js:3782
+#: assets/admin/app.js:3933
 msgid "Beziworld - Payment Rules for WooCommerce is designed, built and maintained by Beziworld, a software studio from Poland."
 msgstr ""
 
-#: assets/admin/app.js:3797
+#: assets/admin/app.js:3948
 msgid "Visit beziworld.eu"
 msgstr ""
 
-#: assets/admin/app.js:3798
+#: assets/admin/app.js:3949
 msgid "Plugin page"
 msgstr ""
 
-#: assets/admin/app.js:3810
+#: assets/admin/app.js:3961
 msgid "Support the development"
 msgstr ""
 
-#: assets/admin/app.js:3811
+#: assets/admin/app.js:3962
 msgid "Voluntary bank transfer"
 msgstr ""
 
-#: assets/admin/app.js:3815
+#: assets/admin/app.js:3966
 msgid "The plugin is free and stays free. If it saves you time, you can support its further development with a voluntary bank transfer. It is entirely optional and does not unlock any features."
 msgstr ""
 
-#: assets/admin/app.js:3822
+#: assets/admin/app.js:3973
 msgid "Recipient"
 msgstr ""
 
-#: assets/admin/app.js:3823
+#: assets/admin/app.js:3974
 msgid "Account number"
 msgstr ""
 
-#: assets/admin/app.js:3824
+#: assets/admin/app.js:3975
 msgid "IBAN (transfers from abroad)"
 msgstr ""
 
-#: assets/admin/app.js:3825
+#: assets/admin/app.js:3976
 msgid "SWIFT"
 msgstr ""
 
-#: assets/admin/app.js:3826
+#: assets/admin/app.js:3977
 msgid "Transfer title"
 msgstr ""
 
-#: assets/admin/app.js:3828
+#: assets/admin/app.js:3979
 msgid "Thank you. Every contribution goes into maintenance, compatibility updates and new features."
 msgstr ""
 
-#: assets/admin/app.js:3904
+#: assets/admin/app.js:4055
 msgid "Sections"
 msgstr ""
 
-#: assets/admin/app.js:3909
-#: assets/admin/app.js:4182
+#: assets/admin/app.js:4060
+#: assets/admin/app.js:4333
 msgid "Payment rules sections"
 msgstr ""
 
-#: assets/admin/app.js:4036
+#: assets/admin/app.js:4187
 msgid "Settings saved."
 msgstr ""
 
-#: assets/admin/app.js:4052
+#: assets/admin/app.js:4203
 msgid "Tools"
 msgstr ""
 
-#: assets/admin/app.js:4069
+#: assets/admin/app.js:4220
 msgid "Dark"
 msgstr ""
 
-#: assets/admin/app.js:4070
+#: assets/admin/app.js:4221
 msgid "Light"
 msgstr ""
 
-#: assets/admin/app.js:4071
+#: assets/admin/app.js:4222
 msgid "Auto"
 msgstr ""
 
 #. translators: %s: theme name.
-#: assets/admin/app.js:4100
+#: assets/admin/app.js:4251
 #, js-format
 msgid "Theme: %s"
 msgstr ""
 
-#: assets/admin/app.js:4238
+#: assets/admin/app.js:4389
 msgid "Documentation"
 msgstr ""
 
-#: assets/admin/app.js:4239
+#: assets/admin/app.js:4390
 msgid "Support"
 msgstr ""
 

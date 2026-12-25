@@ -15,7 +15,9 @@ use Beziworld\PaymentRules\Front\PaymentMethodsList;
 use Beziworld\PaymentRules\Install\Installer;
 use Beziworld\PaymentRules\Integration\Blocks;
 use Beziworld\PaymentRules\Integration\ClassicCheckout;
+use Beziworld\PaymentRules\Integration\CustomerHistory;
 use Beziworld\PaymentRules\Integration\FeeApplier;
+use Beziworld\PaymentRules\Integration\FeePreview;
 use Beziworld\PaymentRules\Integration\GatewayFilter;
 use Beziworld\PaymentRules\Integration\GraphQL;
 use Beziworld\PaymentRules\Integration\OrderRecorder;
@@ -50,6 +52,8 @@ final class Plugin {
 		Placement::register();
 		ClassicCheckout::register();
 		Presentation::register();
+		FeePreview::register();
+		CustomerHistory::register();
 		UnavailableMethods::register();
 		Blocks::register();
 		Controller::register();

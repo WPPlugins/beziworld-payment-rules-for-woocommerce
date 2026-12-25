@@ -132,6 +132,8 @@ final class Decisions {
 			array(
 				'fallback_gateway'        => (string) Settings::get( 'fallback_gateway' ),
 				'fallback_overrides_deny' => (bool) Settings::get( 'fallback_overrides_deny' ),
+				'fee_label'               => __( 'Payment fee', 'beziworld-payment-rules-for-woocommerce' ),
+				'discount_label'          => __( 'Payment discount', 'beziworld-payment-rules-for-woocommerce' ),
 			),
 			self::policy(),
 			ActionTypes::custom_stages(),

@@ -79,9 +79,13 @@ final class ContextFactory {
 			}
 		}
 
-		$items = array();
+		$items       = array();
+		$tax_classes = array();
 		foreach ( $cart->get_cart() as $line ) {
 			if ( isset( $line['data'] ) && $line['data'] instanceof \WC_Product ) {
+				if ( $line['data']->is_taxable() ) {
+					$tax_classes[] = (string) $line['data']->get_tax_class();
+				}
 				$items[] = self::item( $line['data'], (int) $line['product_id'], (int) ( $line['variation_id'] ?? 0 ), (float) $line['quantity'], (float) ( $line['line_total'] ?? 0 ) );
 			}
 		}
@@ -111,8 +115,10 @@ final class ContextFactory {
 				'chosen_gateway'   => self::explicit_gateway(),
 				'is_business'      => Business::from_cart(),
 				'is_express'       => self::$express,
+				'products_tax_class' => self::dominant_tax_class( $tax_classes ),
 			),
-			$user_id
+			$user_id,
+			Decisions::uses_condition( 'customer_order_count' ) ? CustomerHistory::order_in_progress() : 0
 		);
 	}
 
@@ -149,6 +155,7 @@ final class ContextFactory {
 		$weight       = 0.0;
 		$subtotal_tax = 0.0;
 		$contents_tax = 0.0;
+		$tax_classes  = array();
 		foreach ( $order->get_items() as $line ) {
 			if ( ! $line instanceof \WC_Order_Item_Product ) {
 				continue;
@@ -156,7 +163,10 @@ final class ContextFactory {
 			$subtotal_tax += (float) $line->get_subtotal_tax();
 			// Product lines only: the order cart tax would also include the tax of fee lines.
 			$contents_tax += (float) $line->get_total_tax();
-			$product       = $line->get_product();
+			if ( 'taxable' === $line->get_tax_status() ) {
+				$tax_classes[] = (string) $line->get_tax_class();
+			}
+			$product = $line->get_product();
 			if ( $product instanceof \WC_Product ) {
 				$items[] = self::item( $product, (int) $line->get_product_id(), (int) $line->get_variation_id(), (float) $line->get_quantity(), (float) $line->get_total() );
 				$weight += (float) $product->get_weight() * (float) $line->get_quantity();
@@ -185,8 +195,10 @@ final class ContextFactory {
 				'chosen_gateway'   => $gateway,
 				'is_business'      => Business::from_object( $order ),
 				'is_express'       => $express,
+				'products_tax_class' => self::dominant_tax_class( $tax_classes ),
 			),
 			(int) $order->get_customer_id(),
+			(int) $order->get_id(),
 			$order->get_currency()
 		);
 	}
@@ -223,13 +235,39 @@ final class ContextFactory {
 	}
 
 	/**
+	 * Tax class for a fee taxed like the products.
+	 *
+	 * The choice is the one WooCommerce makes for shipping taxed "based on cart
+	 * items": the standard class when any product uses it, otherwise the first
+	 * class in the order of the tax settings.
+	 *
+	 * @param array<int, string> $classes Tax classes of the taxable products.
+	 * @return string|null Null when no product is taxable.
+	 */
+	public static function dominant_tax_class( array $classes ): ?string {
+		if ( array() === $classes ) {
+			return null;
+		}
+		if ( in_array( '', $classes, true ) ) {
+			return '';
+		}
+		foreach ( \WC_Tax::get_tax_class_slugs() as $slug ) {
+			if ( in_array( $slug, $classes, true ) ) {
+				return (string) $slug;
+			}
+		}
+		return '';
+	}
+
+	/**
 	 * Adds customer, currency, language and time facts and builds the context.
 	 *
 	 * @param array<string, mixed> $data     Collected facts.
 	 * @param int                  $user_id  Customer user id, 0 for guests.
+	 * @param int                  $order_id Order being placed or paid, 0 when there is none yet.
 	 * @param string               $currency Currency of an existing order, empty for the cart.
 	 */
-	private static function finish( array $data, int $user_id, string $currency = '' ): Context {
+	private static function finish( array $data, int $user_id, int $order_id, string $currency = '' ): Context {
 		$roles = array();
 		if ( $user_id > 0 ) {
 			$user  = get_userdata( $user_id );
@@ -245,7 +283,7 @@ final class ContextFactory {
 		$data['decimals']      = wc_get_price_decimals();
 
 		if ( $user_id > 0 && Decisions::uses_condition( 'customer_order_count' ) ) {
-			$data['order_count'] = (int) wc_get_customer_order_count( $user_id );
+			$data['order_count'] = CustomerHistory::order_count( $user_id, $order_id );
 		}
 		if ( $user_id > 0 && Decisions::uses_condition( 'customer_total_spent' ) ) {
 			$data['total_spent'] = (float) wc_get_customer_total_spent( $user_id );

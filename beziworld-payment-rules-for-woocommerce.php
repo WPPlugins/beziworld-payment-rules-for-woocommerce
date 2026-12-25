@@ -3,7 +3,7 @@
  * Plugin Name:          Beziworld - Payment Rules
  * Plugin URI:           https://beziworld.eu/projekty/payment-rules
  * Description:          Conditional payment methods for WooCommerce: show, hide, limit, sort and add fees or discounts by shipping, country, cart, products and customer. Classic and block checkout.
- * Version:              1.0.2
+ * Version:              1.1.0
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -14,14 +14,14 @@
  * Text Domain:          beziworld-payment-rules-for-woocommerce
  * Domain Path:          /languages
  * WC requires at least: 8.6
- * WC tested up to:      11.2
+ * WC tested up to:      11.4
  *
  * @package Beziworld\PaymentRules
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BWPR_VERSION', '1.0.2' );
+define( 'BWPR_VERSION', '1.1.0' );
 define( 'BWPR_FILE', __FILE__ );
 define( 'BWPR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BWPR_URL', plugin_dir_url( __FILE__ ) );

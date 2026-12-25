@@ -45,7 +45,7 @@ final class BlocksIntegration implements IntegrationInterface {
 		wp_register_script(
 			'bwpr-blocks',
 			BWPR_URL . 'assets/js/blocks-checkout.js',
-			array( 'wc-blocks-registry', 'wc-blocks-checkout', 'wc-blocks-data-store', 'wc-settings', 'wp-api-fetch', 'wp-data', 'wp-hooks' ),
+			array( 'wc-blocks-registry', 'wc-blocks-checkout', 'wc-blocks-data-store', 'wc-settings', 'wp-api-fetch', 'wp-data', 'wp-element' ),
 			BWPR_VERSION,
 			array( 'in_footer' => true )
 		);
@@ -102,6 +102,7 @@ final class BlocksIntegration implements IntegrationInterface {
 		return array(
 			'namespace' => Blocks::NAMESPACE_KEY,
 			'names'     => $names,
+			'label'     => __( 'About the payment methods', 'beziworld-payment-rules-for-woocommerce' ),
 		);
 	}
 }

@@ -260,6 +260,7 @@ final class Sanitizer {
 				$action['max']              = self::decimal( $raw['max'] ?? '' );
 				$action['base']             = self::base( $raw['base'] ?? array() );
 				$action['taxable']          = ! empty( $raw['taxable'] );
+				$action['tax_mode']         = 'cart' === ( $raw['tax_mode'] ?? 'class' ) ? 'cart' : 'class';
 				$action['tax_class']        = isset( $raw['tax_class'] ) ? sanitize_title( (string) $raw['tax_class'] ) : '';
 				$action['label']            = self::text( $raw['label'] ?? '', 80 );
 				$action['tiers']            = self::tiers( $raw['tiers'] ?? array() );
@@ -274,7 +275,8 @@ final class Sanitizer {
 					$errors[] = __( 'A fee or discount needs a non-zero amount.', 'beziworld-payment-rules-for-woocommerce' );
 					return null;
 				}
-				if ( '' === $action['label'] ) {
+				// The label of a tiered fee without a text is chosen with the tier, when the fee is charged.
+				if ( '' === $action['label'] && 'tiered' !== $action['mode'] ) {
 					$action['label'] = (float) $action['amount'] < 0
 						? __( 'Payment discount', 'beziworld-payment-rules-for-woocommerce' )
 						: __( 'Payment fee', 'beziworld-payment-rules-for-woocommerce' );
@@ -369,10 +371,12 @@ final class Sanitizer {
 			'gateway_types'           => $types,
 			'restricted_types'        => $restricted,
 			'fee_caps'                => $caps,
+			'validate_vat'            => array_key_exists( 'validate_vat', $raw ) ? ! empty( $raw['validate_vat'] ) : $defaults['validate_vat'],
 			'vat_fields'              => array_values( array_unique( array_slice( $fields, 0, 20 ) ) ),
 			'show_unavailable'        => ! empty( $raw['show_unavailable'] ),
 			'unavailable_title'       => self::text( $raw['unavailable_title'] ?? '', 120 ),
 			'show_fee_in_title'       => ! empty( $raw['show_fee_in_title'] ),
+			'show_block_notes'        => array_key_exists( 'show_block_notes', $raw ) ? ! empty( $raw['show_block_notes'] ) : $defaults['show_block_notes'],
 			'express_names'           => $names,
 			'debug'                   => ! empty( $raw['debug'] ),
 			'keep_data'               => ! empty( $raw['keep_data'] ),
